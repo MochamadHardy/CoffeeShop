@@ -1,4 +1,10 @@
 <script setup>
+import { ref } from "vue";
+import { useCartStore } from "@/stores/cart";
+
+const cartStore = useCartStore();
+const cartCount = ref(2);
+
 defineEmits(["open-cart"]);
 </script>
 <template>
@@ -104,7 +110,7 @@ defineEmits(["open-cart"]);
           <span
             class="font-label text-label-lg"
             data-design-text-token="label-lg"
-            >Pesanan (<span id="cart-count" class="tabular-nums">2</span>)</span
+            >Pesanan (<span id="cart-count" class="tabular-nums">{{ cartStore.totalItems }}</span>)</span
           >
         </button>
       </div>
