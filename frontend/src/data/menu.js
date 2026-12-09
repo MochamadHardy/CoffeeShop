@@ -24,8 +24,7 @@ export const MENU_ITEMS = [
       'Menggunakan 100% Arabika Gayo sangrai medium-dark dengan karakter rasa cokelat panggang dan aftertaste bersih.',
     calories: '~15 kkal',
     pairingSuggestion: 'Butter Croissant',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAv1PlJ-cnD4Fs4vPskneivNw45A2mEOZnbZxtOZZGNQc71aChV1NH9y_rLyeCsvaQqBuDs0O5dQplzS-Ze0zFUFbKqCgSpzpSto5Bzg8M--RY5DaqVCvdMsI_KTYmbC8HSDHHAcnlll7mPAt0n1GhdyoQaOayT-4Zf7zazvM9fW3kiZ-lVB9DEvmW8bs_lUSdWRezN7Hf0JKUeb2nWG-6UTwyQVCdBo-i-9QNDc7DZuXGv5z5n7lhgGA',
+    image: '/images/americano.jpg',
     servingLabel: 'Hot / Ice',
     temperatures: ['Hot', 'Ice'],
     defaultTemperature: 'Ice',
@@ -45,8 +44,7 @@ export const MENU_ITEMS = [
       'Menggunakan campuran 100% Arabika Gayo dan Flores sangrai medium dengan profil rasa cokelat kacang, karamel manis, dan tekstur susu yang lembut.',
     calories: '~160 kkal',
     pairingSuggestion: 'Butter Croissant',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA7uEIiF-gzYTQKHUZLYFwiySj4DEIvTrF96ic2BOTvhwzH8nNv0L2Uf4Rr09EEx9ut3tP0JnIdhfUUVkE3PQrfdHDVGZ4UhH_3EAXAKInQHVy41MQW0lT34ITb0_H_0AmeMBWJULyVzod8Ec07dGhPRjHpTX8XbMaTzyYsn5Sfk8arqwWg_RIf3TH8uGQNZEIPGFZWtDeF0cYQN28a5Zw1giZz5VVCx0xTwF2cbslvm_F28ThzxkcVKFg',
+    image: '/images/cafe-latte.jpg',
     servingLabel: 'Hot / Ice',
     temperatures: ['Hot', 'Ice'],
     defaultTemperature: 'Hot',
@@ -66,8 +64,7 @@ export const MENU_ITEMS = [
       'Diseduh manual metode V60 dengan rasio 1:15 pada suhu 92°C untuk menonjolkan aroma floral melati dan kesegaran jeruk.',
     calories: '~5 kkal',
     pairingSuggestion: 'Butter Croissant',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAOz5NGUFxjfgbvf74pgar0eCcz48zgpp2HkF4JxyaXZY38ik1u0abq-ydOgSQ3ul797baR0wf0XlPQJPlQ0DIGYk8DKQTkmPPgwktNDxu7pYFGjujiElKHuXlg-XkdegWNzgNI5R5ylXfCpByV_TaLnplzS53PEP95MTQCwihj9Weg5K3YCMqqFOkqf9HXW8DUueFRbaUGKLM5gs8zPuV5--Rj9umonMwZNaZzkKd-VjeK',
+    image: '/images/v60-single-origin.jpg',
     servingLabel: 'Hot / Japanese Ice',
     temperatures: ['Hot', 'Ice'],
     defaultTemperature: 'Hot',
@@ -87,8 +84,7 @@ export const MENU_ITEMS = [
       'Ceremonial-grade matcha asal Uji, Kyoto, dikocok dengan air hangat 75°C lalu dipadukan dengan susu oat barista blend.',
     calories: '~180 kkal',
     pairingSuggestion: 'Butter Croissant',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDuRXggQZHaKQveUiwOvcZrTh7TMF1R7uYhxMsdSJ19KYbk_TFX0CchT3hFX39iPilPwQkkFh2Cf4EKRv0SeZzg19nuLhaYdQCBWw86et6twc00rl0S1L6Yvl3Ym_kKPUt4KatwCALFzRe0X_n06qpsOLmPCg3Zv41PZweSGXxg-VpKNy3p3CkTQ1na6hi8QJW6NJaAgM06YfCOhki2EbIgbtESndjI7hq5Um8ZkxaEWS3gsnUs',
+    image: '/images/matcha-oat-latte.jpg',
     servingLabel: 'Hot / Ice',
     temperatures: ['Ice', 'Hot'],
     defaultTemperature: 'Ice',
@@ -108,8 +104,7 @@ export const MENU_ITEMS = [
       'Terbuat dari couverture dark chocolate 70% asal Belgia yang dilelehkan langsung bersama susu segar.',
     calories: '~230 kkal',
     pairingSuggestion: 'Smoked Beef Brioche',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD1R_rc64OJxAqt8DbqC3cJEY0uIgDQs5xlvbSyr-OdBkZ3SsICzTA-kvaZ7Pf9BfrkrUzyZqTBrbPKz5BELfI6o6F5jw8BR6g2_vCgnvpJmVsLJLv7yCjuzf7o1j3wGIQaIG81XIzqT8pTDg48fyPLTCr2lGIdXt0N7P_3EcsqNX3d-xJf4RoszzLIsDsspYEsozFUcXtChu1tHWyoM1d7IYUVwcXFerbhOHVEs-HT44mASiUpkJKv9w',
+    image: '/images/belgian-dark-chocolate.jpg',
     servingLabel: 'Hot / Ice',
     temperatures: ['Hot', 'Ice'],
     defaultTemperature: 'Hot',
@@ -129,8 +124,7 @@ export const MENU_ITEMS = [
       'Cold-brew jasmine green tea dipadukan dengan sirup yuzu alami dan dua buah leci utuh yang menyegarkan.',
     calories: '~110 kkal',
     pairingSuggestion: 'Butter Croissant',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBQsEBE1OaLL670t_G9NPCXeKLbe88PT6Vs5k3fbgp2hxOaCQzGbRl2TebgSoW2ZvVaxo2kCN5AJW0se6oD849sbjLUQSAOpQyaiS29ThfQrfC32v4MGF10iDKh0homPDWdv89AFTPZQqPtp1Jc8tXJfCp7XpbTEQE-roNTgae4staMYvWqjRjKefcKJU8nmLWX0zj7UXGCdzeOzW0zYzuOJTcc_xQnKpBvSCIZehyZhlKI3Q3P3viX',
+    image: '/images/lychee-yuzu-tea.jpg',
     servingLabel: 'Ice Only',
     temperatures: ['Ice'],
     defaultTemperature: 'Ice',
@@ -150,8 +144,7 @@ export const MENU_ITEMS = [
       'Dipanggang setiap pagi menggunakan cultured butter Prancis dengan 27 lapisan adonan yang renyah di luar dan lembut di dalam.',
     calories: '~290 kkal',
     pairingSuggestion: 'Cafe Latte',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA3p_v26_DHDMRZvePvLzTAt14IW6dOsqXvGInGYjKzR25VjW7IiBlVuCNLb3wfwxojjmADqqPt211Ufb_HqrCVbW3LTEWAoJOFj7z3ADq3HoWg5F6_YjK_JihVGjQ8cGbTv0sWhJuj_TheNC649IvWA1FJOgqK26fZPjAPnSImzU86sEsdGtV44CYrV2ad3ehkWuNFbmwGTgX4vOKImyIjjNZ7-oFy1PUYiLUtCpBUxJOI3IkbxTKk5w',
+    image: '/images/butter-croissant.jpg',
     servingLabel: 'Disajikan Hangat',
     temperatures: [],
     defaultTemperature: null,
@@ -171,8 +164,7 @@ export const MENU_ITEMS = [
       'Brioche buatan dapur DySlowkan dipanggang dengan smoked beef pilihan, keju cheddar leleh, dan olesan honey mustard.',
     calories: '~420 kkal',
     pairingSuggestion: 'Americano',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBOaEr17kSEFP1aHMyDtx4TLshsT6enJ-sLBN2qDumm0nsvHUp9xJiYfk-OTi7UC-bzQ3yMpvGGPyRu7Kb5JbocVh4ArHw8_vA6Ta5UQJPsyLThCHSdNcNYgwrpDIdcpo603UHln5GTJM51TxC3c3MuPqxsQKBvkNA4yy1kE8QFMmgAwU1Gc3QAPRzc-_xR_i-ZE_r1Lzi0NCrWYTK82OaTpO92zbkxasisKCvMsTnnsJBfLDDg',
+    image: '/images/smoked-beef-brioche.jpg',
     servingLabel: 'Porsi Mengenyangkan',
     temperatures: [],
     defaultTemperature: null,
@@ -187,8 +179,7 @@ export const FEATURED_BUNDLE = {
   price: 82000,
   description:
     'Kombinasi Cafe Latte dan Matcha Oat Latte lengkap dengan Butter Croissant lebih hemat.',
-  image:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA7uEIiF-gzYTQKHUZLYFwiySj4DEIvTrF96ic2BOTvhwzH8nNv0L2Uf4Rr09EEx9ut3tP0JnIdhfUUVkE3PQrfdHDVGZ4UhH_3EAXAKInQHVy41MQW0lT34ITb0_H_0AmeMBWJULyVzod8Ec07dGhPRjHpTX8XbMaTzyYsn5Sfk8arqwWg_RIf3TH8uGQNZEIPGFZWtDeF0cYQN28a5Zw1giZz5VVCx0xTwF2cbslvm_F28ThzxkcVKFg',
+  image: '/images/cafe-latte.jpg',
 }
 
 export const CUSTOMIZATION_OPTIONS = {
