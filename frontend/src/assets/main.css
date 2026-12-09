@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* =================================
+   DYSLOWKAN COFFEE - DESIGN SYSTEM
+================================= */
+@theme {
+  /* =================================
+       LIGHT MODE COLORS
+    ================================= */
+
+  --color-light-primary: #57391a;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #71502f;
+  --color-light-on-primary-container: #f2c49b;
+
+  --color-light-secondary: #5e613a;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #e1e3b2;
+  --color-light-on-secondary-container: #62653e;
+
+  --color-light-tertiary: #5c3718;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #774e2d;
+  --color-light-on-tertiary-container: #fac298;
+
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+
+  --color-light-background: #fff8f5;
+  --color-light-on-background: #1f1b18;
+
+  --color-light-surface: #fff8f5;
+  --color-light-surface-dim: #e1d8d3;
+  --color-light-surface-bright: #fff8f5;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #fbf2ed;
+  --color-light-surface-container: #f5ece7;
+  --color-light-surface-container-high: #efe6e1;
+  --color-light-surface-container-highest: #eae1dc;
+
+  --color-light-on-surface: #1f1b18;
+  --color-light-surface-variant: #f0e0d3;
+  --color-light-on-surface-variant: #4f453c;
+
+  --color-light-outline: #81756b;
+  --color-light-outline-variant: #d3c4b8;
+
+  --color-light-inverse-surface: #34302c;
+  --color-light-inverse-on-surface: #f8efea;
+  --color-light-inverse-primary: #ebbe95;
+
+  /* =================================
+       DARK MODE COLORS
+    ================================= */
+
+  --color-dark-primary: #ebbe95;
+  --color-dark-on-primary: #452a0c;
+  --color-dark-primary-container: #71502f;
+  --color-dark-on-primary-container: #f2c49b;
+
+  --color-dark-secondary: #c7ca9a;
+  --color-dark-on-secondary: #303310;
+  --color-dark-secondary-container: #494c27;
+  --color-dark-on-secondary-container: #b9bc8d;
+
+  --color-dark-tertiary: #f3bb92;
+  --color-dark-on-tertiary: #4a280a;
+  --color-dark-tertiary-container: #774e2d;
+  --color-dark-on-tertiary-container: #fac298;
+
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+
+  --color-dark-background: #161310;
+  --color-dark-on-background: #eae1dc;
+
+  --color-dark-surface: #161310;
+  --color-dark-surface-dim: #161310;
+  --color-dark-surface-bright: #3d3835;
+  --color-dark-surface-container-lowest: #110e0b;
+  --color-dark-surface-container-low: #1f1b18;
+  --color-dark-surface-container: #231f1c;
+  --color-dark-surface-container-high: #2d2926;
+  --color-dark-surface-container-highest: #383431;
+
+  --color-dark-on-surface: #eae1dc;
+  --color-dark-surface-variant: #4f453c;
+  --color-dark-on-surface-variant: #d3c4b8;
+
+  --color-dark-outline: #9c8e84;
+  --color-dark-outline-variant: #4f453c;
+
+  --color-dark-inverse-surface: #eae1dc;
+  --color-dark-inverse-on-surface: #34302c;
+  --color-dark-inverse-primary: #795736;
+
+  /* =========================
+       FONTS
+    ========================= */
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Acme", sans-serif;
+  --font-mono: "Xanh Mono", monospace;
+
+  --font-headline: "Fraunces", serif;
+  --font-title: "Acme", sans-serif;
+  --font-body: "Acme", sans-serif;
+  --font-label: "Acme", sans-serif;
+
+  /* =========================
+       BORDER RADIUS
+    ========================= */
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* =========================
+       TYPOGRAPHY SCALE
+    ========================= */
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 400;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0.1px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 400;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 400;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 400;
+}
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #fff8f5;
+  color: #1f1b18;
+  font-family: "Acme", sans-serif;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
