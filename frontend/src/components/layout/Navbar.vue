@@ -58,17 +58,19 @@ defineEmits(["open-cart"]);
         aria-label="Navigasi utama"
         class="hidden md:flex items-center gap-8"
       >
-        <a
-          href="/"
-          class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1"
+        <RouterLink
+          to="/"
+          exact-active-class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1"
           data-design-text-token="label-lg"
-          >Beranda</a
-        >
-        <a
-          href="/"
           class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change ease-state-change"
+          >Beranda</RouterLink
+        >
+        <RouterLink
+          to="/menu"
+          exact-active-class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1"
           data-design-text-token="label-lg"
-          >Katalog Menu</a
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change ease-state-change"
+          >Katalog Menu</RouterLink
         >
         <a
           href="/"
@@ -110,7 +112,10 @@ defineEmits(["open-cart"]);
           <span
             class="font-label text-label-lg"
             data-design-text-token="label-lg"
-            >Pesanan (<span id="cart-count" class="tabular-nums">{{ cartStore.totalItems }}</span>)</span
+            >Pesanan (<span id="cart-count" class="tabular-nums">{{
+              cartStore.totalItems
+            }}</span
+            >)</span
           >
         </button>
       </div>
