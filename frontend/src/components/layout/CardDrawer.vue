@@ -99,14 +99,15 @@ defineEmits(["close"]);
           >{{ formatRupiah(cartStore.totalPrice) }}</span
         >
       </div>
-      <button
-        type="button"
+      <RouterLink
+        to="/checkout"
+        @click="$emit('close')"
         class="w-full py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
       >
         <span class="font-label text-label-lg" data-design-text-token="label-lg"
           >Lanjut ke Pembayaran</span
         >
-      </button>
+      </RouterLink>
     </div>
   </aside>
 </template>
