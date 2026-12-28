@@ -72,11 +72,12 @@ defineEmits(["open-cart"]);
           class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change ease-state-change"
           >Katalog Menu</RouterLink
         >
-        <a
-          href="/"
+        <RouterLink
+          to="/track"
+          exact-active-class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1"
           class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change ease-state-change"
           data-design-text-token="label-lg"
-          >Paket Nongkrong</a
+          >Lacak Pesanan</RouterLink
         >
       </nav>
 

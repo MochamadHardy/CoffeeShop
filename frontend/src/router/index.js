@@ -3,6 +3,7 @@ import HomeView from '../views/user/Home.vue'
 import CatalogView from '../views/user/Catalog.vue'
 import ItemDetailView from '../views/user/ItemDetail.vue'
 import CheckoutView from '../views/user/Checkout.vue'
+import TrackOrderView from '../views/user/TrackOrder.vue'
 
 import LoginView from '../views/admin/Login.vue'
 import AdminDashboardView from '../views/admin/Dashboard.vue'
@@ -33,6 +34,11 @@ const router = createRouter({
       path: '/checkout',
       name: 'Checkout',
       component: CheckoutView,
+    },
+    {
+      path: '/track',
+      name: 'TrackOrder',
+      component: TrackOrderView,
     },
     //batas halaman user
     

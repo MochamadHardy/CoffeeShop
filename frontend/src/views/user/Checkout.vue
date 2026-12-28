@@ -134,14 +134,24 @@ const handleSubmitOrder = async () => {
           </p>
         </div>
       </div>
-      <RouterLink
-        to="/"
-        class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
-      >
-        <span class="font-label text-label-lg" data-design-text-token="label-lg">
-          Kembali ke Beranda
-        </span>
-      </RouterLink>
+      <div class="flex flex-wrap items-center gap-3">
+        <RouterLink
+          :to="{ name: 'TrackOrder', query: { code: orderCode.replace(/^#/, '') } }"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">
+            Lacak Pesanan
+          </span>
+        </RouterLink>
+        <RouterLink
+          to="/"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">
+            Beranda
+          </span>
+        </RouterLink>
+      </div>
     </div>
 
     <!-- Empty Cart Fallback -->
