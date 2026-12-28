@@ -45,13 +45,13 @@
           class="font-body text-body-md text-light-on-surface-variant"
           data-design-text-token="body-md"
         >
-          Jl. Kemang Selatan No. 42, Jakarta Selatan
+          Jl. Sukajadi No. 123, Bandung, Jawa Barat, Indonesia
         </p>
         <p
           class="font-mono text-label-sm text-light-on-surface-variant"
           data-design-text-token="label-sm"
         >
-          @dyslowkan.coffee
+          @akuhardyy
         </p>
       </div>
     </div>
