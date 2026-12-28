@@ -5,6 +5,8 @@ import ItemDetailView from '../views/user/ItemDetail.vue'
 import CheckoutView from '../views/user/Checkout.vue'
 
 import LoginView from '../views/admin/Login.vue'
+import AdminDashboardView from '../views/admin/Dashboard.vue'
+import { useAuthStore } from '../stores/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -37,9 +39,27 @@ const router = createRouter({
       path: '/login',
       name: 'Login',
       component: LoginView,
-      meta: { hideLayout: true },
+      meta: { hideLayout: true, guestOnly: true },
+    },
+    {
+      path: '/admin/dashboard',
+      name: 'AdminDashboard',
+      component: AdminDashboardView,
+      meta: { hideLayout: true, requiresAuth: true },
     },
   ],
+})
+
+router.beforeEach((to) => {
+  const authStore = useAuthStore()
+
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    return { name: 'Login' }
+  }
+
+  if (to.meta.guestOnly && authStore.isAuthenticated) {
+    return { name: 'AdminDashboard' }
+  }
 })
 
 export default router

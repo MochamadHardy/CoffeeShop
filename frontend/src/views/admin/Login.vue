@@ -1,35 +1,34 @@
 <script setup>
-import { ref } from "vue";
-const email = ref("");
-const password = ref("");
-const rememberMe = ref(false);
-const isSuccess = ref(false);
-const errorMessage = ref("");
-const showPassword = ref(false);
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
+
+const router = useRouter()
+const authStore = useAuthStore()
+
+const email = ref('')
+const password = ref('')
+const rememberMe = ref(false)
+const isSuccess = ref(false)
+const isLoading = ref(false)
+const errorMessage = ref('')
+const showPassword = ref(false)
 
 const handleLogin = async () => {
-  try {
-    const response = await axios.post("/api/admin/login", {
-      email: email.value,
-      password: password.value,
-      rememberMe: rememberMe.value,
-    });
+  errorMessage.value = ''
+  isSuccess.value = false
+  isLoading.value = true
 
-    if (response.data.success) {
-      isSuccess.value = true;
-      errorMessage.value = "";
-      // Redirect to the admin dashboard or another page
-      router.push("/admin/dashboard");
-    } else {
-      isSuccess.value = false;
-      errorMessage.value = response.data.message || "Login failed.";
-    }
+  try {
+    await authStore.login(email.value, password.value, rememberMe.value)
+    isSuccess.value = true
+    router.push('/admin/dashboard')
   } catch (error) {
-    isSuccess.value = false;
-    errorMessage.value =
-      error.response?.data?.message || "An error occurred during login.";
+    errorMessage.value = error.message || 'Email atau kata sandi tidak sesuai.'
+  } finally {
+    isLoading.value = false
   }
-};
+}
 </script>
 <template>
   <div
@@ -102,6 +101,14 @@ const handleLogin = async () => {
           >Berhasil masuk sebagai Admin DySlowkan. Mengarahkan ke
           dashboard...</span
         >
+      </div>
+
+      <div
+        v-if="errorMessage"
+        role="alert"
+        class="p-4 rounded-sm bg-light-error-container text-light-on-error-container font-body text-body-md"
+      >
+        {{ errorMessage }}
       </div>
 
       <form
@@ -186,7 +193,8 @@ const handleLogin = async () => {
           data-component-type="button"
           data-component-variant="primary"
           type="submit"
-          class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+          :disabled="isLoading"
+          class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 transition-colors duration-state-change ease-state-change"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
             >login</span
@@ -194,7 +202,7 @@ const handleLogin = async () => {
           <span
             class="font-label text-label-lg"
             data-design-text-token="label-lg"
-            >Masuk ke Dashboard Admin</span
+            >{{ isLoading ? 'Memproses...' : 'Masuk ke Dashboard Admin' }}</span
           >
         </button>
       </form>
