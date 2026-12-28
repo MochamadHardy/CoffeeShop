@@ -24,10 +24,12 @@ export const useCartStore = defineStore('cart', () => {
     items.value.push({
       key: itemKey,
       id: payload.id,
+      dbId: payload.dbId || null,
       name: payload.name,
       image: payload.image || '',
       price: payload.price,
       optionsText: payload.optionsText || '',
+      optionIds: payload.optionIds || [],
       note: payload.note || '',
       qty: payload.qty || 1,
     })

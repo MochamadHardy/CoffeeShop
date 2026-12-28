@@ -14,10 +14,13 @@ const cartStore = useCartStore();
 const handleAddToCart = () => {
   cartStore.addToCart({
     key: props.product.id,
+    id: props.product.id,
+    dbId: props.product.dbId,
     name: props.product.name,
     image: props.product.image,
     price: props.product.price,
-    optionsText: props.product.defaultTemperature || "",
+    optionsText: props.product.servingLabel || "",
+    optionIds: [],
     qty: 1,
   });
 };

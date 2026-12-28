@@ -1,27 +1,63 @@
 <script setup>
-import { ref, computed } from "vue";
-import { MENU_CATEGORIES, MENU_ITEMS, FEATURED_BUNDLE } from "@/data/menu";
+import { ref, computed, onMounted } from "vue";
+import { FEATURED_BUNDLE } from "@/data/menu";
+import { useMenuStore } from "@/stores/menu";
 import { useCartStore } from "@/stores/cart";
 import ProductCard from "@/components/ProductCard.vue";
 
+const menuStore = useMenuStore();
+const cartStore = useCartStore();
 const activeCategory = ref("kopi");
+
+const tabs = computed(() =>
+  menuStore.categories.filter((c) => c.id !== "all"),
+);
+
 const filteredProducts = computed(() => {
-  return MENU_ITEMS.filter(
+  return menuStore.items.filter(
     (item) => item.isFeatured && item.category === activeCategory.value,
   );
 });
-const cartStore = useCartStore();
-const tabs = MENU_CATEGORIES.filter((c) => c.id !== "all");
-const handleAddToCart = (product) => {
+
+const handleAddBundle = () => {
+  const bundleSlugs = ["cafe-latte", "matcha-oat-latte", "butter-croissant"];
+  const bundleItems = bundleSlugs
+    .map((slug) => menuStore.items.find((item) => item.slug === slug))
+    .filter(Boolean);
+
+  if (bundleItems.length > 0) {
+    bundleItems.forEach((product) => {
+      cartStore.addToCart({
+        key: product.id,
+        id: product.id,
+        dbId: product.dbId,
+        name: product.name,
+        image: product.image,
+        price: product.price,
+        optionsText: product.servingLabel || "",
+        optionIds: [],
+        qty: 1,
+      });
+    });
+    return;
+  }
+
   cartStore.addToCart({
-    key: product.id,
-    name: product.name,
-    image: product.image,
-    price: product.price,
-    optionsText: product.defaultTemperature || "",
+    key: FEATURED_BUNDLE.id,
+    id: FEATURED_BUNDLE.id,
+    name: FEATURED_BUNDLE.name,
+    image: FEATURED_BUNDLE.image,
+    price: FEATURED_BUNDLE.price,
     qty: 1,
   });
 };
+
+onMounted(async () => {
+  await menuStore.fetchMenu();
+  if (tabs.value.length > 0 && !tabs.value.some((t) => t.id === activeCategory.value)) {
+    activeCategory.value = tabs.value[0].id;
+  }
+});
 </script>
 
 <template>
@@ -201,7 +237,7 @@ const handleAddToCart = (product) => {
         <div class="pt-2">
           <button
             type="button"
-            @click="handleAddToCart(FEATURED_BUNDLE)"
+            @click="handleAddBundle"
             class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
           >
             <span
@@ -222,8 +258,8 @@ const handleAddToCart = (product) => {
         class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch"
       >
         <!-- COMPONENT: card-interactive -->
-        <a
-          href="../katalog-menu/KatalogMenu.html"
+        <RouterLink
+          to="/menu"
           data-component-id="card-interactive"
           data-component-type="card"
           data-component-variant="interactive"
@@ -260,11 +296,11 @@ const handleAddToCart = (product) => {
               >arrow_forward</span
             >
           </span>
-        </a>
+        </RouterLink>
 
         <!-- COMPONENT: card-interactive -->
-        <a
-          href="../katalog-menu/KatalogMenu.html#non-coffee"
+        <RouterLink
+          to="/menu"
           data-component-id="card-interactive"
           data-component-type="card"
           data-component-variant="interactive"
@@ -301,7 +337,7 @@ const handleAddToCart = (product) => {
               >arrow_forward</span
             >
           </span>
-        </a>
+        </RouterLink>
       </div>
     </div>
   </section>

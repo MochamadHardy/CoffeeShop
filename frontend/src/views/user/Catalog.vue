@@ -1,13 +1,14 @@
 <script setup>
-import { ref, computed } from "vue";
-import { MENU_ITEMS, MENU_CATEGORIES } from "@/data/menu";
+import { ref, computed, onMounted } from "vue";
+import { useMenuStore } from "@/stores/menu";
 import ProductCard from "@/components/ProductCard.vue";
 
+const menuStore = useMenuStore();
 const activeCategory = ref("all");
 const searchQuery = ref("");
 
 const filteredItems = computed(() => {
-  let items = MENU_ITEMS;
+  let items = menuStore.items;
 
   if (activeCategory.value !== "all") {
     items = items.filter((item) => item.category === activeCategory.value);
@@ -19,6 +20,10 @@ const filteredItems = computed(() => {
   }
 
   return items;
+});
+
+onMounted(() => {
+  menuStore.fetchMenu();
 });
 </script>
 <template>
@@ -57,7 +62,7 @@ const filteredItems = computed(() => {
           aria-label="Filter kategori menu"
         >
           <button
-            v-for="cat in MENU_CATEGORIES"
+            v-for="cat in menuStore.categories"
             :key="cat.id"
             @click="activeCategory = cat.id"
             data-filter="kopi"

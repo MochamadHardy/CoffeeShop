@@ -1,90 +1,89 @@
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import { MENU_ITEMS, CUSTOMIZATION_OPTIONS, formatRupiah } from "@/data/menu";
+import { formatRupiah } from "@/data/menu";
+import { useMenuStore } from "@/stores/menu";
 import { useCartStore } from "@/stores/cart";
 
 const route = useRoute();
-const product = computed(() => {
-  const productId = route.params.id;
-  return MENU_ITEMS.find((item) => item.id === productId);
-});
+const menuStore = useMenuStore();
+const cartStore = useCartStore();
+
+const product = ref(null);
+const isLoading = ref(true);
+const selectedOptions = ref({});
+const baristaNote = ref("");
+const qty = ref(1);
+
+const initSelections = (item) => {
+  const defaults = {};
+  if (item?.optionGroups) {
+    item.optionGroups.forEach((group) => {
+      if (group.options?.length > 0) {
+        defaults[group.id] = group.options[0];
+      }
+    });
+  }
+  selectedOptions.value = defaults;
+  baristaNote.value = "";
+  qty.value = 1;
+};
+
+const loadProduct = async (slug) => {
+  isLoading.value = true;
+  try {
+    const item = await menuStore.fetchItemBySlug(slug);
+    product.value = item;
+    initSelections(item);
+  } catch {
+    product.value = null;
+  } finally {
+    isLoading.value = false;
+  }
+};
+
 const unitPrice = computed(() => {
   if (!product.value) return 0;
-  let price = product.value.price;
-
-  if (!product.value.customizable) return product.value.price;
-  // Add price for selected size
-  const sizeOption = CUSTOMIZATION_OPTIONS.sizes.find(
-    (size) => size.label === selectedSize.value.label,
+  const extra = Object.values(selectedOptions.value).reduce(
+    (sum, opt) => sum + Number(opt?.additional_price || 0),
+    0,
   );
-  if (sizeOption) {
-    price += sizeOption.extraPrice;
-  }
-
-  // Add price for selected milk
-  const milkOption = CUSTOMIZATION_OPTIONS.milks.find(
-    (milk) => milk.label === selectedMilk.value.label,
-  );
-  if (milkOption) {
-    price += milkOption.extraPrice;
-  }
-
-  return price;
+  return product.value.price + extra;
 });
+
+const totalPrice = computed(() => unitPrice.value * qty.value);
 
 const handleAddToCart = () => {
   if (!product.value) return;
 
-  let optionsText = product.value.defaultTemperature || "";
-  let key = product.value.id;
+  const chosen = Object.values(selectedOptions.value).filter(Boolean);
+  const optionIds = chosen.map((opt) => opt.id);
+  const optionsText = chosen.length
+    ? chosen.map((opt) => opt.name).join(" • ")
+    : product.value.servingLabel || "";
 
-  if (product.value.customizable) {
-    const parts = [
-      selectedTemperature.value,
-      selectedSize.value.label,
-      selectedMilk.value.label,
-      selectedsugar.value.label,
-    ];
-    if (selectedTemperature.value === "Ice") {
-      parts.push(selectedIce.value.label);
-    }
-    optionsText = parts.join(" • ");
-    key = `${product.value.id}-${parts.join("-")}-${baristaNote.value.trim()}`;
-  }
+  const key = `${product.value.id}-${optionIds.join("-")}-${baristaNote.value.trim()}`;
 
   cartStore.addToCart({
     key,
     id: product.value.id,
+    dbId: product.value.dbId,
     name: product.value.name,
     image: product.value.image,
     price: unitPrice.value,
     optionsText,
+    optionIds,
     qty: qty.value,
     note: baristaNote.value.trim(),
   });
 };
 
-const totalPrice = computed(() => unitPrice.value * qty.value);
-const selectedTemperature = ref(product.value?.defaultTemperature || "Hot");
-const selectedSize = ref(CUSTOMIZATION_OPTIONS.sizes[0]);
-const selectedsugar = ref(CUSTOMIZATION_OPTIONS.sugarLevels[0]);
-const selectedMilk = ref(CUSTOMIZATION_OPTIONS.milks[0]);
-const selectedIce = ref(CUSTOMIZATION_OPTIONS.iceLevels[0]);
-const cartStore = useCartStore();
-const baristaNote = ref("");
-const qty = ref(1);
+onMounted(() => loadProduct(route.params.id));
 
 watch(
-  () => product.value?.id,
-  () => {
-    selectedTemperature.value = product.value?.defaultTemperature || "Hot";
-    selectedSize.value = CUSTOMIZATION_OPTIONS.sizes[0];
-    selectedsugar.value = CUSTOMIZATION_OPTIONS.sugarLevels[0];
-    selectedMilk.value = CUSTOMIZATION_OPTIONS.milks[0];
-    selectedIce.value = CUSTOMIZATION_OPTIONS.iceLevels[0];
-    baristaNote.value = "";
-    qty.value = 1;
+  () => route.params.id,
+  (newSlug) => {
+    if (newSlug) loadProduct(newSlug);
   },
 );
 </script>
@@ -101,8 +100,23 @@ watch(
       <span data-design-text-token="label-lg">Kembali ke Katalog Menu</span>
     </RouterLink>
 
+    <!-- Loading / Not Found -->
+    <div
+      v-if="isLoading"
+      class="p-12 text-center font-body text-body-md text-light-on-surface-variant"
+    >
+      Memuat detail menu...
+    </div>
+
+    <div
+      v-else-if="!product"
+      class="p-12 text-center font-body text-body-md text-light-on-surface-variant"
+    >
+      Menu tidak ditemukan.
+    </div>
+
     <!-- Product Detail & Customization Split -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <section v-else class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <!-- Left: Photo & Tasting Notes -->
       <div class="lg:col-span-5 flex flex-col gap-6">
         <div
@@ -180,158 +194,41 @@ watch(
         </div>
 
         <div v-if="product.customizable" class="flex flex-col gap-6">
-          <!-- 1. Suhu -->
-          <div class="flex flex-col gap-3">
+          <div
+            v-for="(group, index) in product.optionGroups"
+            :key="group.id"
+            class="flex flex-col gap-3"
+          >
             <span
               class="font-label text-label-lg text-light-on-surface"
               data-design-text-token="label-lg"
-              >1. Pilih Suhu</span
+              >{{ index + 1 }}. {{ group.name }}</span
             >
-            <div class="grid grid-cols-2 gap-3" id="opt-temp">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <button
-                v-for="temp in CUSTOMIZATION_OPTIONS.temperatures.filter((t) =>
-                  product.temperatures.includes(t.id),
-                )"
-                :key="temp.id"
+                v-for="option in group.options"
+                :key="option.id"
                 type="button"
-                @click="selectedTemperature = temp.id"
+                @click="selectedOptions[group.id] = option"
                 :class="
-                  selectedTemperature === temp.id
+                  selectedOptions[group.id]?.id === option.id
                     ? 'border-light-primary bg-light-primary text-light-on-primary'
                     : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container'
                 "
-                class="opt-btn px-4 py-3 rounded-sm border text-left flex items-center justify-between transition-colors duration-state-change ease-state-change"
+                class="opt-btn px-4 py-3 rounded-sm border text-left flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change"
               >
                 <span
                   class="font-label text-label-lg"
                   data-design-text-token="label-lg"
-                  >{{ temp.label }}</span
+                  >{{ option.name }}</span
                 >
                 <span
-                  class="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                  >{{ temp.icon }}</span
-                >
-              </button>
-            </div>
-          </div>
-
-          <!-- 2. Ukuran Gelas -->
-          <div class="flex flex-col gap-3">
-            <span
-              class="font-label text-label-lg text-light-on-surface"
-              data-design-text-token="label-lg"
-              >2. Ukuran Gelas</span
-            >
-            <div class="grid grid-cols-2 gap-3" id="opt-size">
-              <button
-                v-for="size in CUSTOMIZATION_OPTIONS.sizes"
-                :key="size.id"
-                type="button"
-                @click="selectedSize = size"
-                :class="
-                  selectedSize.id === size.id
-                    ? 'border-light-primary bg-light-primary text-light-on-primary'
-                    : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container'
-                "
-                class="opt-btn px-4 py-3 rounded-sm border text-left flex items-center justify-between transition-colors duration-state-change ease-state-change"
-              >
-                <span
-                  class="font-label text-label-lg"
-                  data-design-text-token="label-lg"
-                  >{{ size.label }}</span
-                >
-                <span
+                  v-if="option.additional_price > 0"
                   class="font-mono text-label-sm tabular-nums"
                   data-design-text-token="label-sm"
-                  >+{{ formatRupiah(size.extraPrice) }}</span
+                  >+{{ formatRupiah(option.additional_price) }}</span
                 >
               </button>
-            </div>
-          </div>
-
-          <!-- 3. Pilihan Susu -->
-          <div class="flex flex-col gap-3">
-            <span
-              class="font-label text-label-lg text-light-on-surface"
-              data-design-text-token="label-lg"
-              >3. Pilihan Susu</span
-            >
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="opt-milk">
-              <button
-                v-for="milk in CUSTOMIZATION_OPTIONS.milks"
-                :key="milk.id"
-                type="button"
-                @click="selectedMilk = milk"
-                :class="
-                  selectedMilk.id === milk.id
-                    ? 'border-light-primary bg-light-primary text-light-on-primary'
-                    : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container'
-                "
-                class="opt-btn px-4 py-3 rounded-sm border text-left flex flex-col gap-1 transition-colors duration-state-change ease-state-change"
-              >
-                <span
-                  class="font-label text-label-lg"
-                  data-design-text-token="label-lg"
-                  >{{ milk.label }}</span
-                >
-                <span
-                  class="font-mono text-label-sm tabular-nums"
-                  data-design-text-token="label-sm"
-                  >+{{ formatRupiah(milk.extraPrice) }}</span
-                >
-              </button>
-            </div>
-          </div>
-
-          <!-- 4. Tingkat Gula & Es -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="flex flex-col gap-3">
-              <span
-                class="font-label text-label-lg text-light-on-surface"
-                data-design-text-token="label-lg"
-                >4. Tingkat Gula</span
-              >
-              <div class="flex flex-wrap gap-2" id="opt-sugar">
-                <button
-                  v-for="sugar in CUSTOMIZATION_OPTIONS.sugarLevels"
-                  :key="sugar.id"
-                  type="button"
-                  @click="selectedsugar = sugar"
-                  :class="
-                    selectedsugar.id === sugar.id
-                      ? 'border-light-primary bg-light-primary text-light-on-primary'
-                      : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container'
-                  "
-                  class="opt-btn px-3.5 py-2 rounded-full border font-label text-label-lg transition-colors duration-state-change ease-state-change"
-                >
-                  {{ sugar.label }}
-                </button>
-              </div>
-            </div>
-
-            <div v-if="selectedTemperature === 'Ice'" class="flex flex-col gap-3">
-              <span
-                class="font-label text-label-lg text-light-on-surface"
-                data-design-text-token="label-lg"
-                >5. Tingkat Es (jika Dingin)</span
-              >
-              <div class="flex flex-wrap gap-2" id="opt-ice">
-                <button
-                  v-for="ice in CUSTOMIZATION_OPTIONS.iceLevels"
-                  :key="ice.id"
-                  type="button"
-                  @click="selectedIce = ice"
-                  :class="
-                    selectedIce.id === ice.id
-                      ? 'border-light-primary bg-light-primary text-light-on-primary'
-                      : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container'
-                  "
-                  class="opt-btn px-3.5 py-2 rounded-full border font-label text-label-lg transition-colors duration-state-change ease-state-change"
-                >
-                  {{ ice.label }}
-                </button>
-              </div>
             </div>
           </div>
         </div>

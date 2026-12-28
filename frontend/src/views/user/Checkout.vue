@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { useCartStore } from "@/stores/cart";
+import { api } from "@/services/api";
 import { formatRupiah } from "@/data/menu";
 
 const cartStore = useCartStore();
@@ -58,14 +59,47 @@ const handleSubmitOrder = async () => {
     return;
   }
 
+  const invalidItem = cartStore.items.find((item) => !item.dbId);
+  if (invalidItem) {
+    errorMessage.value = `Item "${invalidItem.name}" tidak memiliki ID menu valid. Silakan hapus dan pilih ulang dari katalog.`;
+    return;
+  }
+
   isSubmitting.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 1200));
+  try {
+    const combinedNotes = [
+      fulfillmentMethod.value === "delivery"
+        ? `Alamat: ${deliveryAddress.value.trim()}`
+        : "",
+      orderNotes.value.trim(),
+    ]
+      .filter(Boolean)
+      .join(" | ");
 
-  orderCode.value = "#DYS-" + Math.floor(1000 + Math.random() * 9000);
-  isSubmitted.value = true;
-  isSubmitting.value = false;
-  cartStore.clearCart();
+    const res = await api.post("/api/orders", {
+      customer_name: customerName.value.trim(),
+      no_telp: customerPhone.value.trim(),
+      order_type: fulfillmentMethod.value,
+      payment_method: paymentMethod.value,
+      notes: combinedNotes || null,
+      items: cartStore.items.map((item) => ({
+        item_id: item.dbId,
+        quantity: item.qty,
+        notes: item.note || null,
+        option_ids: item.optionIds || [],
+      })),
+    });
+
+    orderCode.value = "#" + res.data.order_number;
+    isSubmitted.value = true;
+    cartStore.clearCart();
+  } catch (error) {
+    errorMessage.value =
+      error.message || "Gagal mengirim pesanan. Pastikan server backend aktif.";
+  } finally {
+    isSubmitting.value = false;
+  }
 };
 </script>
 
