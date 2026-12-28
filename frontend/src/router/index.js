@@ -6,6 +6,8 @@ import CheckoutView from '../views/user/Checkout.vue'
 
 import LoginView from '../views/admin/Login.vue'
 import AdminDashboardView from '../views/admin/Dashboard.vue'
+import AdminOrdersView from '../views/admin/Orders.vue'
+import AdminMenusView from '../views/admin/Menus.vue'
 import { useAuthStore } from '../stores/auth'
 
 const router = createRouter({
@@ -45,6 +47,18 @@ const router = createRouter({
       path: '/admin/dashboard',
       name: 'AdminDashboard',
       component: AdminDashboardView,
+      meta: { hideLayout: true, requiresAuth: true },
+    },
+    {
+      path: '/admin/orders',
+      name: 'AdminOrders',
+      component: AdminOrdersView,
+      meta: { hideLayout: true, requiresAuth: true },
+    },
+    {
+      path: '/admin/menus',
+      name: 'AdminMenus',
+      component: AdminMenusView,
       meta: { hideLayout: true, requiresAuth: true },
     },
   ],

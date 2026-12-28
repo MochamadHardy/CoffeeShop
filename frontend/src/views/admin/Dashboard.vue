@@ -1,12 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
+import AdminLayout from '@/components/admin/AdminLayout.vue'
 import { api } from '@/services/api'
 import { formatRupiah } from '@/data/menu'
-
-const router = useRouter()
-const authStore = useAuthStore()
 
 const stats = ref({
   total_orders: 0,
@@ -18,6 +14,17 @@ const stats = ref({
 const isLoading = ref(true)
 const errorMessage = ref('')
 
+const statusBadge = (status) => {
+  const map = {
+    pending: 'bg-[#ffc107] text-[#212529]',
+    preparing: 'bg-[#17a2b8] text-white',
+    ready: 'bg-[#007bff] text-white',
+    completed: 'bg-[#28a745] text-white',
+    cancelled: 'bg-[#dc3545] text-white',
+  }
+  return map[status] || 'bg-[#6c757d] text-white'
+}
+
 onMounted(async () => {
   try {
     const res = await api.get('/api/admin/dashboard')
@@ -28,114 +35,136 @@ onMounted(async () => {
     isLoading.value = false
   }
 })
-
-const handleLogout = async () => {
-  await authStore.logout()
-  router.push('/login')
-}
 </script>
 
 <template>
-  <div class="min-h-screen bg-light-surface-container-low text-light-on-surface">
-    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4">
-      <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-        <div>
-          <p class="font-mono text-label-md uppercase tracking-wider text-light-primary">
-            DySlowkan Admin
-          </p>
-          <h1 class="font-headline text-headline-sm text-light-on-surface">
-            Dashboard Operasional
-          </h1>
-        </div>
-
-        <div class="flex items-center gap-4">
-          <div class="text-right hidden sm:block">
-            <p class="font-label text-label-lg text-light-on-surface">
-              {{ authStore.user?.name || 'Admin' }}
-            </p>
-            <p class="font-body text-body-sm text-light-on-surface-variant capitalize">
-              {{ authStore.user?.role || 'staff' }}
-            </p>
-          </div>
-          <button
-            type="button"
-            @click="handleLogout"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high transition-colors"
-          >
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
-            <span class="font-label text-label-lg">Keluar</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto px-6 py-8 flex flex-col gap-6">
+  <AdminLayout title="Dashboard" breadcrumb="Dashboard">
+    <div class="flex flex-col gap-6">
       <div
         v-if="errorMessage"
-        class="p-4 rounded-sm bg-light-error-container text-light-on-error-container font-body text-body-md"
+        class="p-3.5 rounded bg-[#f8d7da] border border-[#f5c6cb] text-[#721c24] text-sm"
       >
         {{ errorMessage }}
       </div>
 
+      <!-- AdminLTE Small Boxes -->
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
-          <p class="font-label text-label-md text-light-on-surface-variant">Total Pesanan</p>
-          <p class="font-headline text-headline-md text-light-on-surface mt-2">
-            {{ isLoading ? '...' : stats.total_orders }}
-          </p>
+        <div class="rounded overflow-hidden bg-[#17a2b8] text-white shadow-xs relative flex flex-col justify-between">
+          <div class="p-4 relative z-10">
+            <p class="text-3xl font-bold">{{ isLoading ? '...' : stats.total_orders }}</p>
+            <p class="text-sm mt-1 opacity-95">Total Pesanan</p>
+          </div>
+          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+            shopping_bag
+          </span>
+          <RouterLink
+            to="/admin/orders"
+            class="bg-black/15 hover:bg-black/25 text-center py-1.5 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+          >
+            <span>Lihat Detail</span>
+            <span class="material-symbols-outlined text-[14px]">arrow_circle_right</span>
+          </RouterLink>
         </div>
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
-          <p class="font-label text-label-md text-light-on-surface-variant">Pesanan Aktif</p>
-          <p class="font-headline text-headline-md text-light-primary mt-2">
-            {{ isLoading ? '...' : stats.pending_orders }}
-          </p>
+
+        <div class="rounded overflow-hidden bg-[#ffc107] text-[#212529] shadow-xs relative flex flex-col justify-between">
+          <div class="p-4 relative z-10">
+            <p class="text-3xl font-bold">{{ isLoading ? '...' : stats.pending_orders }}</p>
+            <p class="text-sm mt-1">Pesanan Aktif</p>
+          </div>
+          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+            pending_actions
+          </span>
+          <RouterLink
+            to="/admin/orders"
+            class="bg-black/10 hover:bg-black/20 text-center py-1.5 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+          >
+            <span>Proses Pesanan</span>
+            <span class="material-symbols-outlined text-[14px]">arrow_circle_right</span>
+          </RouterLink>
         </div>
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
-          <p class="font-label text-label-md text-light-on-surface-variant">Omzet Hari Ini</p>
-          <p class="font-headline text-headline-md text-light-on-surface mt-2">
-            {{ isLoading ? '...' : formatRupiah(stats.today_revenue) }}
-          </p>
+
+        <div class="rounded overflow-hidden bg-[#28a745] text-white shadow-xs relative flex flex-col justify-between">
+          <div class="p-4 relative z-10">
+            <p class="text-2xl font-bold truncate">
+              {{ isLoading ? '...' : formatRupiah(stats.today_revenue) }}
+            </p>
+            <p class="text-sm mt-1 opacity-95">Omzet Hari Ini</p>
+          </div>
+          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+            payments
+          </span>
+          <RouterLink
+            to="/admin/orders"
+            class="bg-black/15 hover:bg-black/25 text-center py-1.5 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+          >
+            <span>Riwayat Transaksi</span>
+            <span class="material-symbols-outlined text-[14px]">arrow_circle_right</span>
+          </RouterLink>
         </div>
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
-          <p class="font-label text-label-md text-light-on-surface-variant">Menu Aktif</p>
-          <p class="font-headline text-headline-md text-light-on-surface mt-2">
-            {{ isLoading ? '...' : stats.active_items }}
-          </p>
+
+        <div class="rounded overflow-hidden bg-[#6f42c1] text-white shadow-xs relative flex flex-col justify-between">
+          <div class="p-4 relative z-10">
+            <p class="text-3xl font-bold">{{ isLoading ? '...' : stats.active_items }}</p>
+            <p class="text-sm mt-1 opacity-95">Menu Aktif</p>
+          </div>
+          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+            local_cafe
+          </span>
+          <RouterLink
+            to="/admin/menus"
+            class="bg-black/15 hover:bg-black/25 text-center py-1.5 text-xs font-medium flex items-center justify-center gap-1 transition-colors"
+          >
+            <span>Kelola Menu</span>
+            <span class="material-symbols-outlined text-[14px]">arrow_circle_right</span>
+          </RouterLink>
         </div>
       </section>
 
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6">
-        <h2 class="font-title text-title-lg text-light-on-surface mb-4">Pesanan Terbaru</h2>
-        <p v-if="isLoading" class="font-body text-body-md text-light-on-surface-variant">
-          Memuat pesanan...
-        </p>
-        <p
-          v-else-if="stats.recent_orders.length === 0"
-          class="font-body text-body-md text-light-on-surface-variant"
-        >
+      <!-- AdminLTE Card: Pesanan Terbaru -->
+      <section class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs">
+        <div class="px-4 py-3 border-b border-[#dee2e6] flex items-center justify-between">
+          <h2 class="text-base font-semibold text-[#343a40]">Pesanan Terbaru</h2>
+          <RouterLink to="/admin/orders" class="text-xs font-medium text-[#007bff] hover:underline">
+            Lihat Semua Pesanan
+          </RouterLink>
+        </div>
+
+        <div v-if="isLoading" class="p-6 text-sm text-[#6c757d]">Memuat data...</div>
+        <div v-else-if="stats.recent_orders.length === 0" class="p-6 text-sm text-[#6c757d]">
           Belum ada pesanan masuk.
-        </p>
-        <div v-else class="divide-y divide-light-outline-variant">
-          <div
-            v-for="order in stats.recent_orders"
-            :key="order.id"
-            class="py-3 flex items-center justify-between gap-4"
-          >
-            <div>
-              <p class="font-mono text-label-lg text-light-on-surface">{{ order.order_number }}</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant">
-                {{ order.customer?.name }} • {{ order.order_type }}
-              </p>
-            </div>
-            <div class="text-right">
-              <p class="font-label text-label-lg text-light-on-surface">
-                {{ formatRupiah(order.total_price) }}
-              </p>
-              <p class="font-label text-label-sm uppercase text-light-primary">{{ order.status }}</p>
-            </div>
-          </div>
+        </div>
+        <div v-else class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#f8f9fa] text-[#495057] border-b border-[#dee2e6]">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">No. Order</th>
+                <th class="px-4 py-2.5 font-semibold">Pelanggan</th>
+                <th class="px-4 py-2.5 font-semibold">Tipe</th>
+                <th class="px-4 py-2.5 font-semibold">Total</th>
+                <th class="px-4 py-2.5 font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#dee2e6]">
+              <tr v-for="order in stats.recent_orders" :key="order.id" class="hover:bg-[#f8f9fa]">
+                <td class="px-4 py-2.5 font-mono font-medium text-[#007bff]">
+                  {{ order.order_number }}
+                </td>
+                <td class="px-4 py-2.5">{{ order.customer?.name }}</td>
+                <td class="px-4 py-2.5 uppercase text-xs">{{ order.order_type }}</td>
+                <td class="px-4 py-2.5 font-medium">{{ formatRupiah(order.total_price) }}</td>
+                <td class="px-4 py-2.5">
+                  <span
+                    class="px-2 py-0.5 rounded text-xs font-semibold uppercase"
+                    :class="statusBadge(order.status)"
+                  >
+                    {{ order.status }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
-    </main>
-  </div>
+    </div>
+  </AdminLayout>
 </template>
