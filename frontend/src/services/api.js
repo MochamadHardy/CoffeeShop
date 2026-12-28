@@ -24,17 +24,25 @@ export function clearStoredToken() {
 
 export async function apiRequest(path, options = {}) {
   const token = getStoredToken()
+  const isFormData = options.body instanceof FormData
   const headers = {
     Accept: 'application/json',
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {}),
   }
 
+  const body =
+    options.body === undefined
+      ? undefined
+      : isFormData
+        ? options.body
+        : JSON.stringify(options.body)
+
   const response = await fetch(path, {
     ...options,
     headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    body,
   })
 
   const data = await response.json().catch(() => ({}))

@@ -14,6 +14,8 @@ const successMessage = ref('')
 const newCategoryName = ref('')
 const showFormModal = ref(false)
 const editingItemId = ref(null)
+const imageFile = ref(null)
+const imagePreview = ref('')
 
 const form = reactive({
   category_id: '',
@@ -46,6 +48,8 @@ const fetchData = async () => {
 
 const openCreateModal = () => {
   editingItemId.value = null
+  imageFile.value = null
+  imagePreview.value = ''
   form.category_id = categories.value[0]?.id || ''
   form.name = ''
   form.badge = ''
@@ -60,6 +64,8 @@ const openCreateModal = () => {
 
 const openEditModal = (item) => {
   editingItemId.value = item.id
+  imageFile.value = null
+  imagePreview.value = item.image || ''
   form.category_id = item.category_id
   form.name = item.name
   form.badge = item.badge || ''
@@ -72,22 +78,54 @@ const openEditModal = (item) => {
   showFormModal.value = true
 }
 
+const handleFileChange = (event) => {
+  const file = event.target.files?.[0]
+  if (!file) return
+
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+  if (!allowedTypes.includes(file.type)) {
+    errorMessage.value = 'Format gambar harus JPG, PNG, atau WebP.'
+    event.target.value = ''
+    return
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    errorMessage.value = 'Ukuran gambar maksimal 2 MB.'
+    event.target.value = ''
+    return
+  }
+
+  errorMessage.value = ''
+  imageFile.value = file
+  imagePreview.value = URL.createObjectURL(file)
+}
+
 const saveItem = async () => {
   isSubmitting.value = true
   errorMessage.value = ''
   successMessage.value = ''
   try {
-    const payload = {
-      ...form,
-      category_id: Number(form.category_id),
-      base_price: Number(form.base_price),
+    const formData = new FormData()
+    formData.append('category_id', Number(form.category_id))
+    formData.append('name', form.name)
+    formData.append('badge', form.badge || '')
+    formData.append('description', form.description || '')
+    formData.append('base_price', Number(form.base_price))
+    formData.append('serving_label', form.serving_label || '')
+    formData.append('image', form.image || '')
+    formData.append('is_featured', form.is_featured ? '1' : '0')
+    formData.append('is_active', form.is_active ? '1' : '0')
+
+    if (imageFile.value) {
+      formData.append('image_file', imageFile.value)
     }
 
     if (editingItemId.value) {
-      await api.put(`/api/admin/items/${editingItemId.value}`, payload)
+      formData.append('_method', 'PUT')
+      await api.post(`/api/admin/items/${editingItemId.value}`, formData)
       successMessage.value = 'Menu berhasil diperbarui.'
     } else {
-      await api.post('/api/admin/items', payload)
+      await api.post('/api/admin/items', formData)
       successMessage.value = 'Menu baru berhasil ditambahkan.'
     }
 
@@ -366,24 +404,38 @@ onMounted(fetchData)
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div class="flex flex-col gap-1">
-              <label class="text-xs font-semibold text-[#495057]">Label Sajian</label>
-              <input
-                v-model="form.serving_label"
-                type="text"
-                placeholder="Hot / Ice"
-                class="px-3 py-2 rounded border border-[#ced4da] text-sm"
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold text-[#495057]">Label Sajian</label>
+            <input
+              v-model="form.serving_label"
+              type="text"
+              placeholder="Hot / Ice"
+              class="px-3 py-2 rounded border border-[#ced4da] text-sm"
+            />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-semibold text-[#495057]">Upload Foto Menu (JPG/PNG/WebP, maks 2MB)</label>
+            <div class="flex items-center gap-3">
+              <img
+                :src="imagePreview || form.image || '/images/cafe-latte.jpg'"
+                alt="Preview menu"
+                class="w-16 h-16 rounded object-cover border border-[#dee2e6] bg-[#f8f9fa] shrink-0"
               />
-            </div>
-            <div class="flex flex-col gap-1">
-              <label class="text-xs font-semibold text-[#495057]">Path Gambar</label>
-              <input
-                v-model="form.image"
-                type="text"
-                placeholder="/images/cafe-latte.jpg"
-                class="px-3 py-2 rounded border border-[#ced4da] text-sm"
-              />
+              <div class="flex-1 flex flex-col gap-1.5">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  @change="handleFileChange"
+                  class="text-xs text-[#495057] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-[#e9ecef] file:text-[#212529] hover:file:bg-[#dee2e6]"
+                />
+                <input
+                  v-model="form.image"
+                  type="text"
+                  placeholder="Atau path gambar manual: /images/cafe-latte.jpg"
+                  class="px-2.5 py-1.5 rounded border border-[#ced4da] text-xs"
+                />
+              </div>
             </div>
           </div>
 
