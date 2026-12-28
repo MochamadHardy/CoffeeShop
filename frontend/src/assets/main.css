@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* =================================
    DYSLOWKAN COFFEE - DESIGN SYSTEM
@@ -102,14 +102,14 @@
        FONTS
     ========================= */
 
-  --font-display: "Fraunces", serif;
-  --font-sans: "Acme", sans-serif;
-  --font-mono: "Xanh Mono", monospace;
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Acme', sans-serif;
+  --font-mono: 'Xanh Mono', monospace;
 
-  --font-headline: "Fraunces", serif;
-  --font-title: "Acme", sans-serif;
-  --font-body: "Acme", sans-serif;
-  --font-label: "Acme", sans-serif;
+  --font-headline: 'Fraunces', serif;
+  --font-title: 'Acme', sans-serif;
+  --font-body: 'Acme', sans-serif;
+  --font-label: 'Acme', sans-serif;
 
   /* =========================
        BORDER RADIUS
@@ -189,24 +189,26 @@
    GLOBAL STYLES
 ================================= */
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: #fff8f5;
-  color: #1f1b18;
-  font-family: "Acme", sans-serif;
-}
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #fff8f5;
+    color: #1f1b18;
+    font-family: 'Acme', sans-serif;
+  }
 
-#app {
-  min-height: 100vh;
-}
+  #app {
+    min-height: 100vh;
+  }
 
-a {
-  text-decoration: none;
-  color: inherit;
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 }

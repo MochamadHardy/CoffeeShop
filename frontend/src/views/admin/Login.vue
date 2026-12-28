@@ -85,8 +85,8 @@ const handleLogin = async () => {
         class="font-body text-body-md text-light-on-surface-variant text-pretty"
         data-design-text-token="body-md"
       >
-        Gunakan akun pengelola atau barista kepala untuk memantau pesanan masuk,
-        stok kopi &amp; beverage, serta laporan harian.
+        Gunakan akun pengelola atau barista kepala untuk memantau pesanan masuk, stok kopi &amp;
+        beverage, serta laporan harian.
       </p>
 
       <div
@@ -94,12 +94,9 @@ const handleLogin = async () => {
         v-if="isSuccess"
         class="p-4 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center gap-3"
       >
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
-          >check_circle</span
-        >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
         <span class="font-body text-body-md" data-design-text-token="body-md"
-          >Berhasil masuk sebagai Admin DySlowkan. Mengarahkan ke
-          dashboard...</span
+          >Berhasil masuk sebagai Admin DySlowkan. Mengarahkan ke dashboard...</span
         >
       </div>
 
@@ -111,11 +108,7 @@ const handleLogin = async () => {
         {{ errorMessage }}
       </div>
 
-      <form
-        id="admin-login-form"
-        class="flex flex-col gap-5"
-        @submit.prevent="handleLogin"
-      >
+      <form id="admin-login-form" class="flex flex-col gap-5" @submit.prevent="handleLogin">
         <div class="flex flex-col gap-2">
           <label
             for="admin-email"
@@ -196,17 +189,12 @@ const handleLogin = async () => {
           :disabled="isLoading"
           class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 transition-colors duration-state-change ease-state-change"
         >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
-            >login</span
-          >
-          <span
-            class="font-label text-label-lg"
-            data-design-text-token="label-lg"
-            >{{ isLoading ? 'Memproses...' : 'Masuk ke Dashboard Admin' }}</span
-          >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">{{
+            isLoading ? 'Memproses...' : 'Masuk ke Dashboard Admin'
+          }}</span>
         </button>
       </form>
     </section>
-
   </div>
 </template>

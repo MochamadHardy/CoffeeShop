@@ -92,8 +92,12 @@ onMounted(fetchOrders)
         {{ errorMessage }}
       </div>
 
-      <section class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs">
-        <div class="px-4 py-3 border-b border-[#dee2e6] flex flex-wrap items-center justify-between gap-3">
+      <section
+        class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs"
+      >
+        <div
+          class="px-4 py-3 border-b border-[#dee2e6] flex flex-wrap items-center justify-between gap-3"
+        >
           <div class="flex flex-wrap items-center gap-1.5">
             <button
               v-for="filter in statusFilters"

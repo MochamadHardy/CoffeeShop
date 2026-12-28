@@ -208,8 +208,12 @@ onMounted(fetchData)
       </div>
 
       <!-- Card Kategori -->
-      <section class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#17a2b8] shadow-xs">
-        <div class="px-4 py-3 border-b border-[#dee2e6] flex flex-wrap items-center justify-between gap-3">
+      <section
+        class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#17a2b8] shadow-xs"
+      >
+        <div
+          class="px-4 py-3 border-b border-[#dee2e6] flex flex-wrap items-center justify-between gap-3"
+        >
           <h2 class="text-base font-semibold text-[#343a40]">Daftar Kategori</h2>
           <form @submit.prevent="addCategory" class="flex items-center gap-2">
             <input
@@ -249,7 +253,9 @@ onMounted(fetchData)
       </section>
 
       <!-- Card Menu Table -->
-      <section class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs">
+      <section
+        class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs"
+      >
         <div class="px-4 py-3 border-b border-[#dee2e6] flex items-center justify-between gap-3">
           <h2 class="text-base font-semibold text-[#343a40]">Daftar Menu</h2>
           <button
@@ -343,8 +349,12 @@ onMounted(fetchData)
       v-if="showFormModal"
       class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
     >
-      <div class="bg-white rounded border border-[#dee2e6] shadow-xl w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
-        <div class="px-5 py-3.5 border-b border-[#dee2e6] flex items-center justify-between bg-[#f8f9fa]">
+      <div
+        class="bg-white rounded border border-[#dee2e6] shadow-xl w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col"
+      >
+        <div
+          class="px-5 py-3.5 border-b border-[#dee2e6] flex items-center justify-between bg-[#f8f9fa]"
+        >
           <h2 class="text-base font-semibold text-[#343a40]">
             {{ editingItemId ? 'Edit Menu' : 'Tambah Menu Baru' }}
           </h2>
@@ -415,7 +425,9 @@ onMounted(fetchData)
           </div>
 
           <div class="flex flex-col gap-2">
-            <label class="text-xs font-semibold text-[#495057]">Upload Foto Menu (JPG/PNG/WebP, maks 2MB)</label>
+            <label class="text-xs font-semibold text-[#495057]"
+              >Upload Foto Menu (JPG/PNG/WebP, maks 2MB)</label
+            >
             <div class="flex items-center gap-3">
               <img
                 :src="imagePreview || form.image || '/images/cafe-latte.jpg'"

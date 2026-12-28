@@ -1,12 +1,8 @@
 <script></script>
 <template>
   <!-- Shared Footer -->
-  <footer
-    class="bg-light-surface-container border-t border-light-outline-variant"
-  >
-    <div
-      class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8"
-    >
+  <footer class="bg-light-surface-container border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="flex flex-col gap-2">
         <span
           class="font-headline text-title-lg text-light-on-surface"
@@ -17,8 +13,7 @@
           class="font-body text-body-md text-light-on-surface-variant max-w-prose"
           data-design-text-token="body-md"
         >
-          Kedai kopi, minuman non-kopi, dan ruang santai dengan seduhan harian
-          yang hangat.
+          Kedai kopi, minuman non-kopi, dan ruang santai dengan seduhan harian yang hangat.
         </p>
       </div>
       <div class="flex flex-col gap-2">

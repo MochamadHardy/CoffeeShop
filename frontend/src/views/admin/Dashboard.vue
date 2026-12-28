@@ -49,12 +49,16 @@ onMounted(async () => {
 
       <!-- AdminLTE Small Boxes -->
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded overflow-hidden bg-[#17a2b8] text-white shadow-xs relative flex flex-col justify-between">
+        <div
+          class="rounded overflow-hidden bg-[#17a2b8] text-white shadow-xs relative flex flex-col justify-between"
+        >
           <div class="p-4 relative z-10">
             <p class="text-3xl font-bold">{{ isLoading ? '...' : stats.total_orders }}</p>
             <p class="text-sm mt-1 opacity-95">Total Pesanan</p>
           </div>
-          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+          <span
+            class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none"
+          >
             shopping_bag
           </span>
           <RouterLink
@@ -66,12 +70,16 @@ onMounted(async () => {
           </RouterLink>
         </div>
 
-        <div class="rounded overflow-hidden bg-[#ffc107] text-[#212529] shadow-xs relative flex flex-col justify-between">
+        <div
+          class="rounded overflow-hidden bg-[#ffc107] text-[#212529] shadow-xs relative flex flex-col justify-between"
+        >
           <div class="p-4 relative z-10">
             <p class="text-3xl font-bold">{{ isLoading ? '...' : stats.pending_orders }}</p>
             <p class="text-sm mt-1">Pesanan Aktif</p>
           </div>
-          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+          <span
+            class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none"
+          >
             pending_actions
           </span>
           <RouterLink
@@ -83,14 +91,18 @@ onMounted(async () => {
           </RouterLink>
         </div>
 
-        <div class="rounded overflow-hidden bg-[#28a745] text-white shadow-xs relative flex flex-col justify-between">
+        <div
+          class="rounded overflow-hidden bg-[#28a745] text-white shadow-xs relative flex flex-col justify-between"
+        >
           <div class="p-4 relative z-10">
             <p class="text-2xl font-bold truncate">
               {{ isLoading ? '...' : formatRupiah(stats.today_revenue) }}
             </p>
             <p class="text-sm mt-1 opacity-95">Omzet Hari Ini</p>
           </div>
-          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+          <span
+            class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none"
+          >
             payments
           </span>
           <RouterLink
@@ -102,12 +114,16 @@ onMounted(async () => {
           </RouterLink>
         </div>
 
-        <div class="rounded overflow-hidden bg-[#6f42c1] text-white shadow-xs relative flex flex-col justify-between">
+        <div
+          class="rounded overflow-hidden bg-[#6f42c1] text-white shadow-xs relative flex flex-col justify-between"
+        >
           <div class="p-4 relative z-10">
             <p class="text-3xl font-bold">{{ isLoading ? '...' : stats.active_items }}</p>
             <p class="text-sm mt-1 opacity-95">Menu Aktif</p>
           </div>
-          <span class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none">
+          <span
+            class="material-symbols-outlined text-[64px] absolute right-3 top-3 text-black/15 select-none"
+          >
             local_cafe
           </span>
           <RouterLink
@@ -121,7 +137,9 @@ onMounted(async () => {
       </section>
 
       <!-- AdminLTE Card: Pesanan Terbaru -->
-      <section class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs">
+      <section
+        class="bg-white rounded border border-[#dee2e6] border-t-[3px] border-t-[#007bff] shadow-xs"
+      >
         <div class="px-4 py-3 border-b border-[#dee2e6] flex items-center justify-between">
           <h2 class="text-base font-semibold text-[#343a40]">Pesanan Terbaru</h2>
           <RouterLink to="/admin/orders" class="text-xs font-medium text-[#007bff] hover:underline">

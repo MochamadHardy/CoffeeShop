@@ -1,68 +1,68 @@
 <script setup>
-import { ref, computed, watch, onMounted } from "vue";
-import { useRoute } from "vue-router";
-import { formatRupiah } from "@/data/menu";
-import { useMenuStore } from "@/stores/menu";
-import { useCartStore } from "@/stores/cart";
+import { ref, computed, watch, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { formatRupiah } from '@/data/menu'
+import { useMenuStore } from '@/stores/menu'
+import { useCartStore } from '@/stores/cart'
 
-const route = useRoute();
-const menuStore = useMenuStore();
-const cartStore = useCartStore();
+const route = useRoute()
+const menuStore = useMenuStore()
+const cartStore = useCartStore()
 
-const product = ref(null);
-const isLoading = ref(true);
-const selectedOptions = ref({});
-const baristaNote = ref("");
-const qty = ref(1);
+const product = ref(null)
+const isLoading = ref(true)
+const selectedOptions = ref({})
+const baristaNote = ref('')
+const qty = ref(1)
 
 const initSelections = (item) => {
-  const defaults = {};
+  const defaults = {}
   if (item?.optionGroups) {
     item.optionGroups.forEach((group) => {
       if (group.options?.length > 0) {
-        defaults[group.id] = group.options[0];
+        defaults[group.id] = group.options[0]
       }
-    });
+    })
   }
-  selectedOptions.value = defaults;
-  baristaNote.value = "";
-  qty.value = 1;
-};
+  selectedOptions.value = defaults
+  baristaNote.value = ''
+  qty.value = 1
+}
 
 const loadProduct = async (slug) => {
-  isLoading.value = true;
+  isLoading.value = true
   try {
-    const item = await menuStore.fetchItemBySlug(slug);
-    product.value = item;
-    initSelections(item);
+    const item = await menuStore.fetchItemBySlug(slug)
+    product.value = item
+    initSelections(item)
   } catch {
-    product.value = null;
+    product.value = null
   } finally {
-    isLoading.value = false;
+    isLoading.value = false
   }
-};
+}
 
 const unitPrice = computed(() => {
-  if (!product.value) return 0;
+  if (!product.value) return 0
   const extra = Object.values(selectedOptions.value).reduce(
     (sum, opt) => sum + Number(opt?.additional_price || 0),
     0,
-  );
-  return product.value.price + extra;
-});
+  )
+  return product.value.price + extra
+})
 
-const totalPrice = computed(() => unitPrice.value * qty.value);
+const totalPrice = computed(() => unitPrice.value * qty.value)
 
 const handleAddToCart = () => {
-  if (!product.value) return;
+  if (!product.value) return
 
-  const chosen = Object.values(selectedOptions.value).filter(Boolean);
-  const optionIds = chosen.map((opt) => opt.id);
+  const chosen = Object.values(selectedOptions.value).filter(Boolean)
+  const optionIds = chosen.map((opt) => opt.id)
   const optionsText = chosen.length
-    ? chosen.map((opt) => opt.name).join(" • ")
-    : product.value.servingLabel || "";
+    ? chosen.map((opt) => opt.name).join(' • ')
+    : product.value.servingLabel || ''
 
-  const key = `${product.value.id}-${optionIds.join("-")}-${baristaNote.value.trim()}`;
+  const key = `${product.value.id}-${optionIds.join('-')}-${baristaNote.value.trim()}`
 
   cartStore.addToCart({
     key,
@@ -75,17 +75,17 @@ const handleAddToCart = () => {
     optionIds,
     qty: qty.value,
     note: baristaNote.value.trim(),
-  });
-};
+  })
+}
 
-onMounted(() => loadProduct(route.params.id));
+onMounted(() => loadProduct(route.params.id))
 
 watch(
   () => route.params.id,
   (newSlug) => {
-    if (newSlug) loadProduct(newSlug);
+    if (newSlug) loadProduct(newSlug)
   },
-);
+)
 </script>
 <template>
   <div class="flex-1 max-w-7xl w-full mx-auto px-8 py-10 flex flex-col gap-12">
@@ -94,9 +94,7 @@ watch(
       to="/menu"
       class="inline-flex items-center gap-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
     >
-      <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
-        >arrow_back</span
-      >
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
       <span data-design-text-token="label-lg">Kembali ke Katalog Menu</span>
     </RouterLink>
 
@@ -122,11 +120,7 @@ watch(
         <div
           class="border border-light-outline-variant rounded-sm overflow-hidden bg-light-surface-container-lowest"
         >
-          <img
-            :src="product.image"
-            :alt="product.name"
-            class="w-full h-[420px] object-cover"
-          />
+          <img :src="product.image" :alt="product.name" class="w-full h-[420px] object-cover" />
         </div>
 
         <div
@@ -143,9 +137,7 @@ watch(
           >
             {{ product.baristaNote }}
           </p>
-          <div
-            class="pt-2 border-t border-light-outline-variant flex flex-wrap items-center gap-4"
-          >
+          <div class="pt-2 border-t border-light-outline-variant flex flex-wrap items-center gap-4">
             <span
               class="font-mono text-label-sm text-light-on-surface-variant"
               data-design-text-token="label-sm"
@@ -163,9 +155,7 @@ watch(
       <div
         class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-8 flex flex-col gap-6"
       >
-        <div
-          class="flex flex-col gap-2 border-b border-light-outline-variant pb-6"
-        >
+        <div class="flex flex-col gap-2 border-b border-light-outline-variant pb-6">
           <span
             class="font-mono text-label-sm text-light-primary uppercase tracking-wider"
             data-design-text-token="label-sm"
@@ -217,11 +207,9 @@ watch(
                 "
                 class="opt-btn px-4 py-3 rounded-sm border text-left flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change"
               >
-                <span
-                  class="font-label text-label-lg"
-                  data-design-text-token="label-lg"
-                  >{{ option.name }}</span
-                >
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">{{
+                  option.name
+                }}</span>
                 <span
                   v-if="option.additional_price > 0"
                   class="font-mono text-label-sm tabular-nums"
@@ -264,11 +252,7 @@ watch(
               aria-label="Kurangi jumlah"
               class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container"
             >
-              <span
-                class="material-symbols-outlined text-[18px]"
-                aria-hidden="true"
-                >remove</span
-              >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
             </button>
             <span
               id="qty-value"
@@ -283,11 +267,7 @@ watch(
               aria-label="Tambah jumlah"
               class="w-11 h-11 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container"
             >
-              <span
-                class="material-symbols-outlined text-[18px]"
-                aria-hidden="true"
-                >add</span
-              >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
             </button>
           </div>
 
@@ -301,9 +281,7 @@ watch(
             @click="handleAddToCart"
             class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
           >
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
               >add_shopping_cart</span
             >
             <span

@@ -1,19 +1,13 @@
 <script setup>
-import { ref } from "vue";
-import { useCartStore } from "@/stores/cart";
+import { useCartStore } from '@/stores/cart'
 
-const cartStore = useCartStore();
-const cartCount = ref(2);
+const cartStore = useCartStore()
 
-defineEmits(["open-cart"]);
+defineEmits(['open-cart'])
 </script>
 <template>
-  <header
-    class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant"
-  >
-    <div
-      class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6"
-    >
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
       <a href="/" class="flex items-center gap-3">
         <svg
           class="w-9 h-9 text-light-primary shrink-0"
@@ -54,10 +48,7 @@ defineEmits(["open-cart"]);
         </div>
       </a>
 
-      <nav
-        aria-label="Navigasi utama"
-        class="hidden md:flex items-center gap-8"
-      >
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-8">
         <RouterLink
           to="/"
           exact-active-class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1"
@@ -90,9 +81,7 @@ defineEmits(["open-cart"]);
             aria-hidden="true"
             >storefront</span
           >
-          <span
-            class="font-mono text-label-sm"
-            data-design-text-token="label-sm"
+          <span class="font-mono text-label-sm" data-design-text-token="label-sm"
             >Buka • 07.00–22.00</span
           >
         </span>
@@ -107,15 +96,9 @@ defineEmits(["open-cart"]);
           type="button"
           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
         >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
-            >shopping_bag</span
-          >
-          <span
-            class="font-label text-label-lg"
-            data-design-text-token="label-lg"
-            >Pesanan (<span id="cart-count" class="tabular-nums">{{
-              cartStore.totalItems
-            }}</span
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg"
+            >Pesanan (<span id="cart-count" class="tabular-nums">{{ cartStore.totalItems }}</span
             >)</span
           >
         </button>

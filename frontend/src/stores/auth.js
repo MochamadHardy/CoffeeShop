@@ -1,11 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import {
-  api,
-  clearStoredToken,
-  getStoredToken,
-  setStoredToken,
-} from '@/services/api'
+import { api, clearStoredToken, getStoredToken, setStoredToken } from '@/services/api'
 
 const USER_KEY = 'dyslowkan_admin_user'
 

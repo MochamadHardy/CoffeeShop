@@ -1,8 +1,32 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 
+const CART_STORAGE_KEY = 'dyslowkan_cart_items'
+
+function loadCartFromStorage() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
 export const useCartStore = defineStore('cart', () => {
-  const items = ref([])
+  const items = ref(loadCartFromStorage())
+
+  watch(
+    items,
+    (newItems) => {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(newItems))
+      } catch {
+        // Ignore storage quota errors
+      }
+    },
+    { deep: true },
+  )
 
   const totalItems = computed(() =>
     items.value.reduce((total, item) => total + item.qty, 0),

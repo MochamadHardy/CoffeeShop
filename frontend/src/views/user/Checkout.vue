@@ -1,83 +1,81 @@
 <script setup>
-import { ref, computed } from "vue";
-import { useCartStore } from "@/stores/cart";
-import { api } from "@/services/api";
-import { formatRupiah } from "@/data/menu";
+import { ref, computed } from 'vue'
+import { useCartStore } from '@/stores/cart'
+import { api } from '@/services/api'
+import { formatRupiah } from '@/data/menu'
 
-const cartStore = useCartStore();
+const cartStore = useCartStore()
 
-const fulfillmentMethod = ref("pickup");
-const deliveryAddress = ref("");
-const customerName = ref("");
-const customerPhone = ref("");
-const orderNotes = ref("");
-const paymentMethod = ref("qris");
-const isSubmitting = ref(false);
-const isSubmitted = ref(false);
-const orderCode = ref("");
-const errorMessage = ref("");
+const fulfillmentMethod = ref('pickup')
+const deliveryAddress = ref('')
+const customerName = ref('')
+const customerPhone = ref('')
+const orderNotes = ref('')
+const paymentMethod = ref('qris')
+const isSubmitting = ref(false)
+const isSubmitted = ref(false)
+const orderCode = ref('')
+const errorMessage = ref('')
 
 const deliveryFee = computed(() => {
-  return fulfillmentMethod.value === "delivery" ? 12000 : 0;
-});
+  return fulfillmentMethod.value === 'delivery' ? 12000 : 0
+})
 
 const grandTotal = computed(() => {
-  return cartStore.totalPrice + deliveryFee.value;
-});
+  return cartStore.totalPrice + deliveryFee.value
+})
 
 const paymentOptions = [
   {
-    value: "qris",
-    title: "QRIS Instan (GoPay, OVO, Dana, ShopeePay, BCA)",
-    description: "Pindai kode QR dan pesanan langsung masuk antrean bar.",
-    icon: "qr_code_2",
+    value: 'qris',
+    title: 'QRIS Instan (GoPay, OVO, Dana, ShopeePay, BCA)',
+    description: 'Pindai kode QR dan pesanan langsung masuk antrean bar.',
+    icon: 'qr_code_2',
   },
   {
-    value: "va",
-    title: "Transfer Virtual Account",
-    description: "BCA, Mandiri, BNI, atau BRI dengan verifikasi otomatis.",
-    icon: "account_balance",
+    value: 'va',
+    title: 'Transfer Virtual Account',
+    description: 'BCA, Mandiri, BNI, atau BRI dengan verifikasi otomatis.',
+    icon: 'account_balance',
   },
   {
-    value: "cashier",
-    title: "Bayar di Kasir Kedai",
-    description: "Khusus pengambilan langsung di DySlowkan Kemang.",
-    icon: "payments",
+    value: 'cashier',
+    title: 'Bayar di Kasir Kedai',
+    description: 'Khusus pengambilan langsung di DySlowkan Kemang.',
+    icon: 'payments',
   },
-];
+]
 
 const handleSubmitOrder = async () => {
-  errorMessage.value = "";
+  errorMessage.value = ''
 
   if (!customerName.value.trim() || !customerPhone.value.trim()) {
-    errorMessage.value = "Nama lengkap dan nomor WhatsApp wajib diisi.";
-    return;
+    errorMessage.value = 'Nama lengkap dan nomor WhatsApp wajib diisi.'
+    return
   }
 
-  if (fulfillmentMethod.value === "delivery" && !deliveryAddress.value.trim()) {
-    errorMessage.value = "Alamat pengantaran wajib diisi untuk Pesan Antar Lokal.";
-    return;
+  if (fulfillmentMethod.value === 'delivery' && !deliveryAddress.value.trim()) {
+    errorMessage.value = 'Alamat pengantaran wajib diisi untuk Pesan Antar Lokal.'
+    return
   }
 
-  const invalidItem = cartStore.items.find((item) => !item.dbId);
+  const invalidItem = cartStore.items.find((item) => !item.dbId)
   if (invalidItem) {
-    errorMessage.value = `Item "${invalidItem.name}" tidak memiliki ID menu valid. Silakan hapus dan pilih ulang dari katalog.`;
-    return;
+    errorMessage.value = `Item "${invalidItem.name}" tidak memiliki ID menu valid. Silakan hapus dan pilih ulang dari katalog.`
+    return
   }
 
-  isSubmitting.value = true;
+  isSubmitting.value = true
 
   try {
     const combinedNotes = [
-      fulfillmentMethod.value === "delivery"
-        ? `Alamat: ${deliveryAddress.value.trim()}`
-        : "",
+      fulfillmentMethod.value === 'delivery' ? `Alamat: ${deliveryAddress.value.trim()}` : '',
       orderNotes.value.trim(),
     ]
       .filter(Boolean)
-      .join(" | ");
+      .join(' | ')
 
-    const res = await api.post("/api/orders", {
+    const res = await api.post('/api/orders', {
       customer_name: customerName.value.trim(),
       no_telp: customerPhone.value.trim(),
       order_type: fulfillmentMethod.value,
@@ -89,18 +87,17 @@ const handleSubmitOrder = async () => {
         notes: item.note || null,
         option_ids: item.optionIds || [],
       })),
-    });
+    })
 
-    orderCode.value = "#" + res.data.order_number;
-    isSubmitted.value = true;
-    cartStore.clearCart();
+    orderCode.value = '#' + res.data.order_number
+    isSubmitted.value = true
+    cartStore.clearCart()
   } catch (error) {
-    errorMessage.value =
-      error.message || "Gagal mengirim pesanan. Pastikan server backend aktif.";
+    errorMessage.value = error.message || 'Gagal mengirim pesanan. Pastikan server backend aktif.'
   } finally {
-    isSubmitting.value = false;
+    isSubmitting.value = false
   }
-};
+}
 </script>
 
 <template>
@@ -129,8 +126,8 @@ const handleSubmitOrder = async () => {
             Pesanan Diterima oleh Barista DySlowkan!
           </h2>
           <p class="font-body text-body-md" data-design-text-token="body-md">
-            Kode pesanan <span class="font-mono">{{ orderCode }}</span> sedang disiapkan.
-            Estimasi siap dalam 10 menit.
+            Kode pesanan <span class="font-mono">{{ orderCode }}</span> sedang disiapkan. Estimasi
+            siap dalam 10 menit.
           </p>
         </div>
       </div>
@@ -147,9 +144,7 @@ const handleSubmitOrder = async () => {
           to="/"
           class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change"
         >
-          <span class="font-label text-label-lg" data-design-text-token="label-lg">
-            Beranda
-          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg"> Beranda </span>
         </RouterLink>
       </div>
     </div>
@@ -554,9 +549,7 @@ const handleSubmitOrder = async () => {
             data-design-text-token="label-lg"
           >
             {{
-              isSubmitting
-                ? "Memproses Pesanan..."
-                : `Bayar Sekarang • ${formatRupiah(grandTotal)}`
+              isSubmitting ? 'Memproses Pesanan...' : `Bayar Sekarang • ${formatRupiah(grandTotal)}`
             }}
           </span>
         </button>

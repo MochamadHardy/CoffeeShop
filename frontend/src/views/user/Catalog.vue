@@ -1,36 +1,34 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
-import { useMenuStore } from "@/stores/menu";
-import ProductCard from "@/components/ProductCard.vue";
+import { ref, computed, onMounted } from 'vue'
+import { useMenuStore } from '@/stores/menu'
+import ProductCard from '@/components/ProductCard.vue'
 
-const menuStore = useMenuStore();
-const activeCategory = ref("all");
-const searchQuery = ref("");
+const menuStore = useMenuStore()
+const activeCategory = ref('all')
+const searchQuery = ref('')
 
 const filteredItems = computed(() => {
-  let items = menuStore.items;
+  let items = menuStore.items
 
-  if (activeCategory.value !== "all") {
-    items = items.filter((item) => item.category === activeCategory.value);
+  if (activeCategory.value !== 'all') {
+    items = items.filter((item) => item.category === activeCategory.value)
   }
 
-  if (searchQuery.value.trim() !== "") {
-    const query = searchQuery.value.toLowerCase();
-    items = items.filter((item) => item.name.toLowerCase().includes(query));
+  if (searchQuery.value.trim() !== '') {
+    const query = searchQuery.value.toLowerCase()
+    items = items.filter((item) => item.name.toLowerCase().includes(query))
   }
 
-  return items;
-});
+  return items
+})
 
 onMounted(() => {
-  menuStore.fetchMenu();
-});
+  menuStore.fetchMenu()
+})
 </script>
 <template>
   <div class="max-w-7xl w-full mx-auto px-8 py-12 flex flex-col gap-10">
-    <section
-      class="flex flex-col gap-6 border-b border-light-outline-variant pb-8"
-    >
+    <section class="flex flex-col gap-6 border-b border-light-outline-variant pb-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="flex flex-col gap-2">
           <span
@@ -49,8 +47,8 @@ onMounted(() => {
           class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty"
           data-design-text-token="body-md"
         >
-          Pilih kategori minuman kopi, non-kopi, atau makanan pendamping. Semua
-          minuman diracik segar saat dipesan.
+          Pilih kategori minuman kopi, non-kopi, atau makanan pendamping. Semua minuman diracik
+          segar saat dipesan.
         </p>
       </div>
 
@@ -78,9 +76,7 @@ onMounted(() => {
             "
             class="filter-chip inline-flex items-center px-4 py-1.5 rounded-full transition-colors duration-state-change ease-state-change"
           >
-            <span
-              class="font-label text-label-lg"
-              data-design-text-token="label-lg"
+            <span class="font-label text-label-lg" data-design-text-token="label-lg"
               >{{ cat.label }}
             </span>
           </button>
@@ -118,15 +114,8 @@ onMounted(() => {
         Menampilkan {{ filteredItems.length }} menu.
       </p>
     </div>
-    <section
-      id="catalog-grid"
-      class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-    >
-      <ProductCard
-        v-for="item in filteredItems"
-        :key="item.id"
-        :product="item"
-      />
+    <section id="catalog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <ProductCard v-for="item in filteredItems" :key="item.id" :product="item" />
     </section>
   </div>
 </template>

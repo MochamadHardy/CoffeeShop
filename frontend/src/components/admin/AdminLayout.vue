@@ -55,7 +55,9 @@ const handleLogout = async () => {
         to="/admin/dashboard"
         class="h-[57px] px-4 flex items-center gap-3 border-b border-[#4b545c] text-white hover:text-white shrink-0"
       >
-        <span class="w-8 h-8 rounded-full bg-[#007bff] text-white flex items-center justify-center shrink-0">
+        <span
+          class="w-8 h-8 rounded-full bg-[#007bff] text-white flex items-center justify-center shrink-0"
+        >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">coffee</span>
         </span>
         <span
@@ -68,7 +70,9 @@ const handleLogout = async () => {
 
       <!-- User Panel -->
       <div class="px-4 py-3.5 border-b border-[#4b545c] flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-[#495057] text-white flex items-center justify-center shrink-0 font-semibold text-sm">
+        <div
+          class="w-9 h-9 rounded-full bg-[#495057] text-white flex items-center justify-center shrink-0 font-semibold text-sm"
+        >
           {{ (authStore.user?.name || 'A').charAt(0).toUpperCase() }}
         </div>
         <div v-show="!sidebarCollapsed" class="min-w-0">
@@ -83,7 +87,10 @@ const handleLogout = async () => {
       </div>
 
       <!-- Sidebar Menu -->
-      <nav class="flex-1 px-2 py-3 flex flex-col gap-1 overflow-y-auto" aria-label="Menu Sidebar Admin">
+      <nav
+        class="flex-1 px-2 py-3 flex flex-col gap-1 overflow-y-auto"
+        aria-label="Menu Sidebar Admin"
+      >
         <p
           v-show="!sidebarCollapsed"
           class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6c757d]"
@@ -126,7 +133,9 @@ const handleLogout = async () => {
     <!-- Main Wrapper -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Navbar -->
-      <header class="h-[57px] bg-white border-b border-[#dee2e6] px-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+      <header
+        class="h-[57px] bg-white border-b border-[#dee2e6] px-4 flex items-center justify-between gap-4 sticky top-0 z-30"
+      >
         <div class="flex items-center gap-2">
           <button
             type="button"
@@ -192,7 +201,9 @@ const handleLogout = async () => {
       </main>
 
       <!-- AdminLTE Footer -->
-      <footer class="bg-white border-t border-[#dee2e6] px-6 py-3 text-sm text-[#6c757d] flex flex-wrap items-center justify-between gap-2">
+      <footer
+        class="bg-white border-t border-[#dee2e6] px-6 py-3 text-sm text-[#6c757d] flex flex-wrap items-center justify-between gap-2"
+      >
         <span><strong>DySlowkan Coffee</strong> &copy; 2026</span>
         <span>Admin Panel v1.0</span>
       </footer>

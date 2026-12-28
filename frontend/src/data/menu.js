@@ -78,8 +78,7 @@ export const MENU_ITEMS = [
     categoryLabel: 'Non-Coffee • Oat',
     badge: 'Non-Coffee',
     price: 36000,
-    description:
-      'Bubuk matcha Uji Jepang dikocok segar bersama susu oat creamy yang seimbang.',
+    description: 'Bubuk matcha Uji Jepang dikocok segar bersama susu oat creamy yang seimbang.',
     baristaNote:
       'Ceremonial-grade matcha asal Uji, Kyoto, dikocok dengan air hangat 75°C lalu dipadukan dengan susu oat barista blend.',
     calories: '~180 kkal',
@@ -98,8 +97,7 @@ export const MENU_ITEMS = [
     categoryLabel: 'Non-Coffee • Cocoa',
     badge: 'Non-Coffee',
     price: 34000,
-    description:
-      'Cokelat hitam 70% pekat dilelehkan bersama susu hangat, tanpa pemanis buatan.',
+    description: 'Cokelat hitam 70% pekat dilelehkan bersama susu hangat, tanpa pemanis buatan.',
     baristaNote:
       'Terbuat dari couverture dark chocolate 70% asal Belgia yang dilelehkan langsung bersama susu segar.',
     calories: '~230 kkal',
@@ -118,8 +116,7 @@ export const MENU_ITEMS = [
     categoryLabel: 'Non-Coffee • Tea',
     badge: 'Refresher',
     price: 30000,
-    description:
-      'Seduhan teh hijau melati dingin dengan perasan yuzu segar dan buah leci utuh.',
+    description: 'Seduhan teh hijau melati dingin dengan perasan yuzu segar dan buah leci utuh.',
     baristaNote:
       'Cold-brew jasmine green tea dipadukan dengan sirup yuzu alami dan dua buah leci utuh yang menyegarkan.',
     calories: '~110 kkal',
@@ -138,8 +135,7 @@ export const MENU_ITEMS = [
     categoryLabel: 'Pastri',
     badge: 'Freshly Baked',
     price: 28000,
-    description:
-      'Lapisan pastry renyah dengan mentega Prancis beraroma gurih, disajikan hangat.',
+    description: 'Lapisan pastry renyah dengan mentega Prancis beraroma gurih, disajikan hangat.',
     baristaNote:
       'Dipanggang setiap pagi menggunakan cultured butter Prancis dengan 27 lapisan adonan yang renyah di luar dan lembut di dalam.',
     calories: '~290 kkal',
@@ -158,8 +154,7 @@ export const MENU_ITEMS = [
     categoryLabel: 'Makanan Utama',
     badge: 'Savory Bites',
     price: 45000,
-    description:
-      'Roti brioche panggang berisi daging asap, keju leleh, dan saus mustard madu.',
+    description: 'Roti brioche panggang berisi daging asap, keju leleh, dan saus mustard madu.',
     baristaNote:
       'Brioche buatan dapur DySlowkan dipanggang dengan smoked beef pilihan, keju cheddar leleh, dan olesan honey mustard.',
     calories: '~420 kkal',

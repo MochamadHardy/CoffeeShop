@@ -1,12 +1,12 @@
 <script setup>
-import { RouterLink, RouterView, useRoute } from "vue-router";
-import { ref } from "vue";
-import Navbar from "./components/layout/Navbar.vue";
-import Footer from "./components/layout/Footer.vue";
-import CardDrawer from "./components/layout/CardDrawer.vue";
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { ref } from 'vue'
+import Navbar from './components/layout/Navbar.vue'
+import Footer from './components/layout/Footer.vue'
+import CardDrawer from './components/layout/CardDrawer.vue'
 
-const route = useRoute();
-const isCartDrawerOpen = ref(false);
+const route = useRoute()
+const isCartDrawerOpen = ref(false)
 </script>
 
 <template>

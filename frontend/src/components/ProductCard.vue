@@ -1,15 +1,15 @@
 <script setup>
-import { useCartStore } from "@/stores/cart";
-import { formatRupiah } from "@/data/menu";
+import { useCartStore } from '@/stores/cart'
+import { formatRupiah } from '@/data/menu'
 
 const props = defineProps({
   product: {
     type: Object,
     required: true,
   },
-});
+})
 
-const cartStore = useCartStore();
+const cartStore = useCartStore()
 
 const handleAddToCart = () => {
   cartStore.addToCart({
@@ -19,11 +19,11 @@ const handleAddToCart = () => {
     name: props.product.name,
     image: props.product.image,
     price: props.product.price,
-    optionsText: props.product.servingLabel || "",
+    optionsText: props.product.servingLabel || '',
     optionIds: [],
     qty: 1,
-  });
-};
+  })
+}
 </script>
 
 <template>
@@ -34,14 +34,8 @@ const handleAddToCart = () => {
     class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full"
   >
     <div>
-      <RouterLink
-        :to="{ name: 'ItemDetail', params: { id: product.id } }"
-      >
-        <img
-          :src="product.image"
-          :alt="product.name"
-          class="w-full h-56 object-cover"
-        />
+      <RouterLink :to="{ name: 'ItemDetail', params: { id: product.id } }">
+        <img :src="product.image" :alt="product.name" class="w-full h-56 object-cover" />
         <div class="p-5 flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
             <span
@@ -83,12 +77,8 @@ const handleAddToCart = () => {
         @click="handleAddToCart"
         class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
       >
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
-          >add</span
-        >
-        <span class="font-label text-label-lg" data-design-text-token="label-lg"
-          >Tambah</span
-        >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
       </button>
     </footer>
   </article>

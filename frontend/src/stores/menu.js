@@ -3,9 +3,7 @@ import { defineStore } from 'pinia'
 import { api } from '@/services/api'
 import { MENU_ITEMS as DUMMY_MENU_ITEMS } from '@/data/menu'
 
-const DUMMY_META_BY_SLUG = Object.fromEntries(
-  DUMMY_MENU_ITEMS.map((item) => [item.id, item]),
-)
+const DUMMY_META_BY_SLUG = Object.fromEntries(DUMMY_MENU_ITEMS.map((item) => [item.id, item]))
 
 function normalizeItem(item) {
   const dummy = DUMMY_META_BY_SLUG[item.slug] || {}

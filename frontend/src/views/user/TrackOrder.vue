@@ -24,7 +24,10 @@ const currentStepIndex = computed(() => {
 })
 
 const trackOrder = async (rawCode = searchCode.value) => {
-  const cleanCode = String(rawCode || '').trim().replace(/^#/, '').toUpperCase()
+  const cleanCode = String(rawCode || '')
+    .trim()
+    .replace(/^#/, '')
+    .toUpperCase()
   if (!cleanCode) {
     errorMessage.value = 'Masukkan kode pesanan Anda (contoh: DYS-XXXXX).'
     return
@@ -66,7 +69,8 @@ onMounted(() => {
         Lacak Pesanan Anda
       </h1>
       <p class="font-body text-body-md text-light-on-surface-variant">
-        Masukkan kode pesanan (misal: <span class="font-mono">DYS-ABC12</span>) untuk melihat progres dari barista.
+        Masukkan kode pesanan (misal: <span class="font-mono">DYS-ABC12</span>) untuk melihat
+        progres dari barista.
       </p>
     </div>
 
@@ -104,19 +108,20 @@ onMounted(() => {
       v-if="order"
       class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-6 flex flex-col gap-6"
     >
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+      <div
+        class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant pb-4"
+      >
         <div>
           <p class="font-mono text-label-sm text-light-on-surface-variant uppercase">
             Kode Pesanan
           </p>
-          <p class="font-mono text-headline-sm text-light-primary">
-            #{{ order.order_number }}
-          </p>
+          <p class="font-mono text-headline-sm text-light-primary">#{{ order.order_number }}</p>
           <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
             Pemesan: <strong>{{ order.customer?.name }}</strong> •
-            <span class="uppercase">{{ order.order_type }}</span> •
-            Pembayaran: <span class="uppercase">{{ order.payment_method }}</span>
-            ({{ order.payment_status === 'paid' ? 'Lunas' : 'Belum Bayar' }})
+            <span class="uppercase">{{ order.order_type }}</span> • Pembayaran:
+            <span class="uppercase">{{ order.payment_method }}</span> ({{
+              order.payment_status === 'paid' ? 'Lunas' : 'Belum Bayar'
+            }})
           </p>
         </div>
 
@@ -175,10 +180,16 @@ onMounted(() => {
             <p class="font-label text-label-lg text-light-on-surface">
               {{ item.quantity }}x {{ item.item_name }}
             </p>
-            <p v-if="item.options?.length" class="font-body text-body-sm text-light-on-surface-variant">
+            <p
+              v-if="item.options?.length"
+              class="font-body text-body-sm text-light-on-surface-variant"
+            >
               {{ item.options.map((opt) => opt.option_name).join(' • ') }}
             </p>
-            <p v-if="item.notes" class="font-body text-body-sm italic text-light-on-surface-variant">
+            <p
+              v-if="item.notes"
+              class="font-body text-body-sm italic text-light-on-surface-variant"
+            >
               Catatan: "{{ item.notes }}"
             </p>
           </div>
