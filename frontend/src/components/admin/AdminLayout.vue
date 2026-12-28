@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
@@ -21,11 +21,15 @@ const authStore = useAuthStore()
 const sidebarCollapsed = ref(false)
 const mobileSidebarOpen = ref(false)
 
-const navItems = [
-  { to: '/admin/dashboard', label: 'Dashboard', icon: 'speed' },
-  { to: '/admin/orders', label: 'Kelola Pesanan', icon: 'receipt_long' },
-  { to: '/admin/menus', label: 'Menu & Kategori', icon: 'restaurant_menu' },
+const allNavItems = [
+  { to: '/admin/dashboard', label: 'Dashboard', icon: 'speed', roles: ['admin', 'barista'] },
+  { to: '/admin/orders', label: 'Kelola Pesanan', icon: 'receipt_long', roles: ['admin', 'barista'] },
+  { to: '/admin/menus', label: 'Menu & Kategori', icon: 'restaurant_menu', roles: ['admin'] },
 ]
+
+const navItems = computed(() =>
+  allNavItems.filter((item) => item.roles.includes(authStore.user?.role || 'barista')),
+)
 
 const handleLogout = async () => {
   await authStore.logout()

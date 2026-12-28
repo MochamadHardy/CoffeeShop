@@ -19,8 +19,8 @@ Route::get('/orders/{orderNumber}', [OrderController::class, 'show']);
 // Admin auth
 Route::post('/admin/login', [AuthController::class, 'login']);
 
-// Protected admin routes
-Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
+// Protected admin & barista routes
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:admin,barista'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/dashboard', [DashboardController::class, 'index']);
@@ -29,17 +29,20 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     Route::get('/orders/{order}', [AdminOrderController::class, 'show']);
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus']);
 
-    Route::get('/items', [AdminItemController::class, 'index']);
-    Route::post('/items', [AdminItemController::class, 'store']);
-    Route::put('/items/{item}', [AdminItemController::class, 'update']);
-    Route::delete('/items/{item}', [AdminItemController::class, 'destroy']);
+    // Admin-only menu, category & option management
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/items', [AdminItemController::class, 'index']);
+        Route::post('/items', [AdminItemController::class, 'store']);
+        Route::put('/items/{item}', [AdminItemController::class, 'update']);
+        Route::delete('/items/{item}', [AdminItemController::class, 'destroy']);
 
-    Route::post('/items/{item}/option-groups', [AdminItemOptionController::class, 'storeGroup']);
-    Route::delete('/option-groups/{group}', [AdminItemOptionController::class, 'destroyGroup']);
-    Route::post('/option-groups/{group}/options', [AdminItemOptionController::class, 'storeOption']);
-    Route::delete('/options/{option}', [AdminItemOptionController::class, 'destroyOption']);
+        Route::post('/items/{item}/option-groups', [AdminItemOptionController::class, 'storeGroup']);
+        Route::delete('/option-groups/{group}', [AdminItemOptionController::class, 'destroyGroup']);
+        Route::post('/option-groups/{group}/options', [AdminItemOptionController::class, 'storeOption']);
+        Route::delete('/options/{option}', [AdminItemOptionController::class, 'destroyOption']);
 
-    Route::get('/categories', [AdminItemController::class, 'categories']);
-    Route::post('/categories', [AdminItemController::class, 'storeCategory']);
-    Route::delete('/categories/{category}', [AdminItemController::class, 'destroyCategory']);
+        Route::get('/categories', [AdminItemController::class, 'categories']);
+        Route::post('/categories', [AdminItemController::class, 'storeCategory']);
+        Route::delete('/categories/{category}', [AdminItemController::class, 'destroyCategory']);
+    });
 });

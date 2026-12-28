@@ -65,7 +65,7 @@ const router = createRouter({
       path: '/admin/menus',
       name: 'AdminMenus',
       component: AdminMenusView,
-      meta: { hideLayout: true, requiresAuth: true },
+      meta: { hideLayout: true, requiresAuth: true, roles: ['admin'] },
     },
   ],
 })
@@ -78,6 +78,10 @@ router.beforeEach((to) => {
   }
 
   if (to.meta.guestOnly && authStore.isAuthenticated) {
+    return { name: 'AdminDashboard' }
+  }
+
+  if (to.meta.roles && !to.meta.roles.includes(authStore.user?.role)) {
     return { name: 'AdminDashboard' }
   }
 })
