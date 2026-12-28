@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Admin\AuthController;
 use App\Http\Controllers\Api\Admin\DashboardController;
 use App\Http\Controllers\Api\Admin\ItemController as AdminItemController;
+use App\Http\Controllers\Api\Admin\ItemOptionController as AdminItemOptionController;
 use App\Http\Controllers\Api\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\OrderController;
@@ -32,6 +33,11 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     Route::post('/items', [AdminItemController::class, 'store']);
     Route::put('/items/{item}', [AdminItemController::class, 'update']);
     Route::delete('/items/{item}', [AdminItemController::class, 'destroy']);
+
+    Route::post('/items/{item}/option-groups', [AdminItemOptionController::class, 'storeGroup']);
+    Route::delete('/option-groups/{group}', [AdminItemOptionController::class, 'destroyGroup']);
+    Route::post('/option-groups/{group}/options', [AdminItemOptionController::class, 'storeOption']);
+    Route::delete('/options/{option}', [AdminItemOptionController::class, 'destroyOption']);
 
     Route::get('/categories', [AdminItemController::class, 'categories']);
     Route::post('/categories', [AdminItemController::class, 'storeCategory']);

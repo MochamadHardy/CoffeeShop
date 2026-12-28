@@ -17,6 +17,11 @@ const editingItemId = ref(null)
 const imageFile = ref(null)
 const imagePreview = ref('')
 
+const showOptionsModal = ref(false)
+const selectedItemForOptions = ref(null)
+const newGroupName = ref('')
+const newOptionForms = reactive({})
+
 const form = reactive({
   category_id: '',
   name: '',
@@ -43,6 +48,86 @@ const fetchData = async () => {
     errorMessage.value = error.message || 'Gagal memuat data menu.'
   } finally {
     isLoading.value = false
+  }
+}
+
+const syncSelectedOptionsItem = () => {
+  if (!selectedItemForOptions.value) return
+  const updated = items.value.find((i) => i.id === selectedItemForOptions.value.id)
+  if (updated) {
+    selectedItemForOptions.value = updated
+    updated.option_groups?.forEach((group) => {
+      if (!newOptionForms[group.id]) {
+        newOptionForms[group.id] = { name: '', additional_price: 0 }
+      }
+    })
+  }
+}
+
+const openOptionsModal = (item) => {
+  selectedItemForOptions.value = item
+  newGroupName.value = ''
+  item.option_groups?.forEach((group) => {
+    if (!newOptionForms[group.id]) {
+      newOptionForms[group.id] = { name: '', additional_price: 0 }
+    }
+  })
+  showOptionsModal.value = true
+}
+
+const addOptionGroup = async () => {
+  if (!selectedItemForOptions.value || !newGroupName.value.trim()) return
+  errorMessage.value = ''
+  try {
+    await api.post(`/api/admin/items/${selectedItemForOptions.value.id}/option-groups`, {
+      name: newGroupName.value.trim(),
+    })
+    newGroupName.value = ''
+    await fetchData()
+    syncSelectedOptionsItem()
+  } catch (error) {
+    errorMessage.value = error.message || 'Gagal menambah grup opsi.'
+  }
+}
+
+const deleteOptionGroup = async (group) => {
+  if (!confirm(`Hapus grup opsi "${group.name}" beserta semua pilihannya?`)) return
+  errorMessage.value = ''
+  try {
+    await api.delete(`/api/admin/option-groups/${group.id}`)
+    await fetchData()
+    syncSelectedOptionsItem()
+  } catch (error) {
+    errorMessage.value = error.message || 'Gagal menghapus grup opsi.'
+  }
+}
+
+const addOptionToGroup = async (group) => {
+  const optForm = newOptionForms[group.id]
+  if (!optForm?.name?.trim()) return
+  errorMessage.value = ''
+  try {
+    await api.post(`/api/admin/option-groups/${group.id}/options`, {
+      name: optForm.name.trim(),
+      additional_price: Number(optForm.additional_price || 0),
+    })
+    optForm.name = ''
+    optForm.additional_price = 0
+    await fetchData()
+    syncSelectedOptionsItem()
+  } catch (error) {
+    errorMessage.value = error.message || 'Gagal menambah pilihan opsi.'
+  }
+}
+
+const deleteOption = async (option) => {
+  errorMessage.value = ''
+  try {
+    await api.delete(`/api/admin/options/${option.id}`)
+    await fetchData()
+    syncSelectedOptionsItem()
+  } catch (error) {
+    errorMessage.value = error.message || 'Gagal menghapus opsi.'
   }
 }
 
@@ -322,6 +407,14 @@ onMounted(fetchData)
                 <td class="px-4 py-2.5 text-right whitespace-nowrap">
                   <button
                     type="button"
+                    @click="openOptionsModal(item)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#17a2b8] text-white text-xs font-medium hover:bg-[#138496] mr-1.5"
+                  >
+                    <span class="material-symbols-outlined text-[15px]">tune</span>
+                    <span>Opsi ({{ item.option_groups?.length || 0 }})</span>
+                  </button>
+                  <button
+                    type="button"
                     @click="openEditModal(item)"
                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#ffc107] text-[#212529] text-xs font-medium hover:bg-[#e0a800] mr-1.5"
                   >
@@ -488,6 +581,125 @@ onMounted(fetchData)
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- Modal Kelola Opsi Kustomisasi -->
+    <div
+      v-if="showOptionsModal && selectedItemForOptions"
+      class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded border border-[#dee2e6] shadow-xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col"
+      >
+        <div
+          class="px-5 py-3.5 border-b border-[#dee2e6] flex items-center justify-between bg-[#f8f9fa]"
+        >
+          <div>
+            <h2 class="text-base font-semibold text-[#343a40]">
+              Opsi Kustomisasi: {{ selectedItemForOptions.name }}
+            </h2>
+            <p class="text-xs text-[#6c757d]">
+              Atur grup pilihan seperti Suhu, Ukuran Gelas, Susu, atau Topping.
+            </p>
+          </div>
+          <button
+            type="button"
+            @click="showOptionsModal = false"
+            class="text-[#6c757d] hover:text-[#212529]"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="p-5 flex flex-col gap-5 overflow-y-auto">
+          <!-- Tambah Grup Baru -->
+          <form @submit.prevent="addOptionGroup" class="flex items-center gap-2">
+            <input
+              v-model="newGroupName"
+              type="text"
+              placeholder="Nama grup baru (misal: Ukuran Gelas, Topping)..."
+              class="flex-1 px-3 py-2 rounded border border-[#ced4da] text-sm"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded bg-[#007bff] text-white text-xs font-medium hover:bg-[#0069d9]"
+            >
+              + Tambah Grup
+            </button>
+          </form>
+
+          <p
+            v-if="!selectedItemForOptions.option_groups?.length"
+            class="text-sm text-[#6c757d] text-center py-4 border border-dashed border-[#dee2e6] rounded"
+          >
+            Belum ada grup opsi untuk menu ini.
+          </p>
+
+          <!-- Daftar Grup Opsi -->
+          <div
+            v-for="group in selectedItemForOptions.option_groups"
+            :key="group.id"
+            class="border border-[#dee2e6] rounded p-4 flex flex-col gap-3 bg-[#f8f9fa]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#343a40]">{{ group.name }}</h3>
+              <button
+                type="button"
+                @click="deleteOptionGroup(group)"
+                class="text-xs text-[#dc3545] hover:underline"
+              >
+                Hapus Grup
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <div
+                v-for="opt in group.options"
+                :key="opt.id"
+                class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white border border-[#ced4da] text-xs"
+              >
+                <span class="font-medium text-[#212529]">{{ opt.name }}</span>
+                <span v-if="Number(opt.additional_price) > 0" class="text-[#007bff]">
+                  +{{ formatRupiah(opt.additional_price) }}
+                </span>
+                <button
+                  type="button"
+                  @click="deleteOption(opt)"
+                  class="text-[#6c757d] hover:text-[#dc3545]"
+                  aria-label="Hapus opsi"
+                >
+                  <span class="material-symbols-outlined text-[14px]">close</span>
+                </button>
+              </div>
+            </div>
+
+            <form
+              @submit.prevent="addOptionToGroup(group)"
+              class="flex flex-wrap items-center gap-2 pt-1"
+            >
+              <input
+                v-model="newOptionForms[group.id].name"
+                type="text"
+                placeholder="Nama pilihan (misal: Large)"
+                class="flex-1 min-w-[150px] px-2.5 py-1.5 rounded border border-[#ced4da] bg-white text-xs"
+              />
+              <input
+                v-model="newOptionForms[group.id].additional_price"
+                type="number"
+                min="0"
+                placeholder="Harga + (Rp)"
+                class="w-32 px-2.5 py-1.5 rounded border border-[#ced4da] bg-white text-xs"
+              />
+              <button
+                type="submit"
+                class="px-3 py-1.5 rounded bg-[#28a745] text-white text-xs font-medium hover:bg-[#218838]"
+              >
+                + Tambah Opsi
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </AdminLayout>
